@@ -1,0 +1,218 @@
+{
+  "Generated_At_UTC": "2026-05-05T01:58:43.851174+00:00",
+  "Selection": "rigorous-full-all-targets",
+  "Seed_Mode": "representative",
+  "Selected_Seed": 45,
+  "Top_K": 20,
+  "All_Terms": false,
+  "Include_Interactions": false,
+  "Figure_Formats": [
+    "png",
+    "pdf"
+  ],
+  "DPI": 600,
+  "Model_Count": 15,
+  "Figure_Manifest_Row_Count": 600,
+  "Selected_Models": [
+    {
+      "path": "models/ebm_rigorous_full_anatomic_MI_20260504_032443.joblib",
+      "model_name": "ebm_rigorous_full_anatomic_MI_20260504_032443.joblib",
+      "run": "Rigorous_Full",
+      "target": "anatomic_MI",
+      "seed": null,
+      "artifact_suffix": "",
+      "timestamp": "20260504_032443"
+    },
+    {
+      "path": "models/ebm_rigorous_full_anatomic_MI_seed45_20260504_120603.joblib",
+      "model_name": "ebm_rigorous_full_anatomic_MI_seed45_20260504_120603.joblib",
+      "run": "Rigorous_Full",
+      "target": "anatomic_MI",
+      "seed": 45,
+      "artifact_suffix": "seed45",
+      "timestamp": "20260504_120603"
+    },
+    {
+      "path": "models/ebm_rigorous_full_anterior_septal_MI_20260504_042521.joblib",
+      "model_name": "ebm_rigorous_full_anterior_septal_MI_20260504_042521.joblib",
+      "run": "Rigorous_Full",
+      "target": "anterior_septal_MI",
+      "seed": null,
+      "artifact_suffix": "",
+      "timestamp": "20260504_042521"
+    },
+    {
+      "path": "models/ebm_rigorous_full_anterior_septal_MI_seed45_20260504_183435.joblib",
+      "model_name": "ebm_rigorous_full_anterior_septal_MI_seed45_20260504_183435.joblib",
+      "run": "Rigorous_Full",
+      "target": "anterior_septal_MI",
+      "seed": 45,
+      "artifact_suffix": "seed45",
+      "timestamp": "20260504_183435"
+    },
+    {
+      "path": "models/ebm_rigorous_full_inferior_MI_20260504_045823.joblib",
+      "model_name": "ebm_rigorous_full_inferior_MI_20260504_045823.joblib",
+      "run": "Rigorous_Full",
+      "target": "inferior_MI",
+      "seed": null,
+      "artifact_suffix": "",
+      "timestamp": "20260504_045823"
+    },
+    {
+      "path": "models/ebm_rigorous_full_inferior_MI_seed45_20260504_220102.joblib",
+      "model_name": "ebm_rigorous_full_inferior_MI_seed45_20260504_220102.joblib",
+      "run": "Rigorous_Full",
+      "target": "inferior_MI",
+      "seed": 45,
+      "artifact_suffix": "seed45",
+      "timestamp": "20260504_220102"
+    },
+    {
+      "path": "models/ebm_rigorous_full_injury_pattern_MI_20260504_035321.joblib",
+      "model_name": "ebm_rigorous_full_injury_pattern_MI_20260504_035321.joblib",
+      "run": "Rigorous_Full",
+      "target": "injury_pattern_MI",
+      "seed": null,
+      "artifact_suffix": "",
+      "timestamp": "20260504_035321"
+    },
+    {
+      "path": "models/ebm_rigorous_full_injury_pattern_MI_seed45_20260504_152613.joblib",
+      "model_name": "ebm_rigorous_full_injury_pattern_MI_seed45_20260504_152613.joblib",
+      "run": "Rigorous_Full",
+      "target": "injury_pattern_MI",
+      "seed": 45,
+      "artifact_suffix": "seed45",
+      "timestamp": "20260504_152613"
+    },
+    {
+      "path": "models/ebm_rigorous_full_lateral_MI_20260504_052829.joblib",
+      "model_name": "ebm_rigorous_full_lateral_MI_20260504_052829.joblib",
+      "run": "Rigorous_Full",
+      "target": "lateral_MI",
+      "seed": null,
+      "artifact_suffix": "",
+      "timestamp": "20260504_052829"
+    },
+    {
+      "path": "models/ebm_rigorous_full_lateral_MI_seed45_20260505_012200.joblib",
+      "model_name": "ebm_rigorous_full_lateral_MI_seed45_20260505_012200.joblib",
+      "run": "Rigorous_Full",
+      "target": "lateral_MI",
+      "seed": 45,
+      "artifact_suffix": "seed45",
+      "timestamp": "20260505_012200"
+    },
+    {
+      "path": "models/ebm_rigorous_full_posterior_inferoposterior_MI_20260504_055614.joblib",
+      "model_name": "ebm_rigorous_full_posterior_inferoposterior_MI_20260504_055614.joblib",
+      "run": "Rigorous_Full",
+      "target": "posterior_inferoposterior_MI",
+      "seed": null,
+      "artifact_suffix": "",
+      "timestamp": "20260504_055614"
+    },
+    {
+      "path": "models/ebm_rigorous_full_posterior_inferoposterior_MI_seed45_20260505_042424.joblib",
+      "model_name": "ebm_rigorous_full_posterior_inferoposterior_MI_seed45_20260505_042424.joblib",
+      "run": "Rigorous_Full",
+      "target": "posterior_inferoposterior_MI",
+      "seed": 45,
+      "artifact_suffix": "seed45",
+      "timestamp": "20260505_042424"
+    },
+    {
+      "path": "models/ebm_rigorous_full_target_MI_20260504_025039.joblib",
+      "model_name": "ebm_rigorous_full_target_MI_20260504_025039.joblib",
+      "run": "Rigorous_Full",
+      "target": "target_MI",
+      "seed": null,
+      "artifact_suffix": "",
+      "timestamp": "20260504_025039"
+    },
+    {
+      "path": "models/ebm_rigorous_full_target_MI_seed45_20260504_083044.joblib",
+      "model_name": "ebm_rigorous_full_target_MI_seed45_20260504_083044.joblib",
+      "run": "Rigorous_Full",
+      "target": "target_MI",
+      "seed": 45,
+      "artifact_suffix": "seed45",
+      "timestamp": "20260504_083044"
+    },
+    {
+      "path": "models/ebm_rigorous_full_target_benchmark_multi_20260504_065455.joblib",
+      "model_name": "ebm_rigorous_full_target_benchmark_multi_20260504_065455.joblib",
+      "run": "Rigorous_Full",
+      "target": "target_benchmark_multi",
+      "seed": null,
+      "artifact_suffix": "",
+      "timestamp": "20260504_065455"
+    }
+  ],
+  "Seed_Stability_File": "/home/nair/Downloads/ptbxl-mi/results/shape_functions/seed_shape_stability.csv",
+  "Pipeline_Code_Fingerprint": "0012acbed95f09b02932feffd1a1c9a8e4f8b7027d2cb2e621d0aba254ceda22",
+  "Pipeline_Data_Fingerprint": "67325183a32f883ac52d316332ceae74daa2c0b87f314f866193de3b618d31a7",
+  "Representative_Seed_Scores": [
+    {
+      "Seed": 45,
+      "Representative_Score": 0.009370325500164969,
+      "Targets_Represented": 7,
+      "Metric_Count": 14
+    },
+    {
+      "Seed": 49,
+      "Representative_Score": 0.014727140438238407,
+      "Targets_Represented": 7,
+      "Metric_Count": 14
+    },
+    {
+      "Seed": 51,
+      "Representative_Score": 0.01759430055665982,
+      "Targets_Represented": 7,
+      "Metric_Count": 14
+    },
+    {
+      "Seed": 46,
+      "Representative_Score": 0.017859393549652363,
+      "Targets_Represented": 7,
+      "Metric_Count": 14
+    },
+    {
+      "Seed": 48,
+      "Representative_Score": 0.017902737939511366,
+      "Targets_Represented": 7,
+      "Metric_Count": 14
+    },
+    {
+      "Seed": 47,
+      "Representative_Score": 0.018007035892564204,
+      "Targets_Represented": 7,
+      "Metric_Count": 14
+    },
+    {
+      "Seed": 50,
+      "Representative_Score": 0.01972311321866856,
+      "Targets_Represented": 7,
+      "Metric_Count": 14
+    },
+    {
+      "Seed": 42,
+      "Representative_Score": 0.020949852945691207,
+      "Targets_Represented": 7,
+      "Metric_Count": 14
+    },
+    {
+      "Seed": 44,
+      "Representative_Score": 0.022067286214185206,
+      "Targets_Represented": 7,
+      "Metric_Count": 14
+    },
+    {
+      "Seed": 43,
+      "Representative_Score": 0.025421214052093428,
+      "Targets_Represented": 7,
+      "Metric_Count": 14
+    }
+  ]
+}

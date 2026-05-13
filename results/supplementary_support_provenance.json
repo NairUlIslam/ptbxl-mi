@@ -1,0 +1,16 @@
+{
+  "Supplementary_Schema_Version": 1,
+  "Support_Code_Fingerprint": "83e47d026bbc595a281174de5c1631cc31ab48e5de339e07cfae71992e1b5ad3",
+  "Pipeline_Code_Fingerprint": "0012acbed95f09b02932feffd1a1c9a8e4f8b7027d2cb2e621d0aba254ceda22",
+  "Pipeline_Data_Fingerprint": "67325183a32f883ac52d316332ceae74daa2c0b87f314f866193de3b618d31a7",
+  "Source_Final_Metrics": "final_foundation_metrics.csv",
+  "Generated_Files": [
+    "cohort_accounting_primary_binary.csv",
+    "operating_point_comparison_primary_binary.csv",
+    "paired_delta_bootstrap_primary_binary.csv",
+    "subgroup_support_primary_binary.csv",
+    "subgroup_gap_bootstrap_primary_binary.csv",
+    "device_support_primary_binary.csv",
+    "device_spread_summary_primary_binary.csv"
+  ]
+}

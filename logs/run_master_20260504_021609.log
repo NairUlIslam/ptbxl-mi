@@ -1,0 +1,1658 @@
+2026-05-04 02:16:09,270 - INFO - Master logger initialized at /home/nair/Downloads/ptbxl-mi/logs/run_master_20260504_021609.log
+2026-05-04 02:16:09,270 - INFO - Initializing Pipeline Master...
+2026-05-04 02:16:09,271 - INFO - Resume mode: found 0 completed rows and 40 pending rows in final_foundation_metrics.csv.
+2026-05-04 02:16:09,271 - INFO - Loading PTB-XL database and features...
+2026-05-04 02:16:09,281 - INFO - Loaded base database: 21799 rows
+2026-05-04 02:16:09,716 - INFO - Normalizing 748 Uni-G feature columns with suffix '_unig'.
+2026-05-04 02:16:09,734 - INFO - Normalizing 531 ECG-Deli feature columns with suffix '_deli'.
+2026-05-04 02:16:09,745 - INFO - Performing Left Joins...
+2026-05-04 02:16:09,814 - INFO - Merged DataFrame shape: (21799, 2090)
+2026-05-04 02:16:09,850 - INFO - Engineering target columns from scp_codes and infarction-stage fields...
+2026-05-04 02:16:10,103 - INFO - Creating broad MI, territory, injury-pattern, and stage-derived targets...
+2026-05-04 02:16:13,500 - INFO - Creating non-target rhythm/comorbidity flags...
+2026-05-04 02:16:14,152 - INFO - Generating target-aware grouped splits for target_MI (classes=[0, 1], min_class=5467, n_splits=10).
+2026-05-04 02:16:19,600 - INFO - Splitting data and applying range cleaning...
+2026-05-04 02:16:19,703 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 02:16:19,712 - INFO - target_MI: selected first class-covered target-aware split from attempt 1/12.
+2026-05-04 02:16:19,712 - INFO - Resume executing missing row: Run=Benchmark_Canonical, Target=target_MI
+2026-05-04 02:16:19,712 - INFO - --- Starting Run: Benchmark_Canonical (Ablation=False, Target=target_MI) ---
+2026-05-04 02:16:19,897 - INFO - Splitting data and applying range cleaning...
+2026-05-04 02:16:20,037 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 02:16:20,043 - INFO - --- Starting Validation ---
+2026-05-04 02:16:20,043 - INFO - Counts: Train=17184, Val=2156, Test=2172, Total=21512
+2026-05-04 02:16:20,043 - INFO - Checking patient overlap...
+2026-05-04 02:16:20,051 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 02:16:20,051 - INFO - Split Train: Anterior=2463, Inferior=2617
+2026-05-04 02:16:20,052 - INFO - Split Val: Anterior=306, Inferior=326
+2026-05-04 02:16:20,052 - INFO - Split Test: Anterior=306, Inferior=327
+2026-05-04 02:16:20,055 - INFO - Split sizes for target_MI: train=17184, val=2156, test=2172
+2026-05-04 02:16:20,444 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 02:16:20,444 - INFO - Dropping 7 constant/near-constant modelable columns.
+2026-05-04 02:16:20,444 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 02:16:20,510 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=11).
+2026-05-04 02:17:20,449 - INFO - Dynamic Correlation Filter dropping 942 highly collinear features (>0.85).
+2026-05-04 02:17:20,456 - INFO - Selected 1118 features (based on train split; pre_corr=2060, corr_drop=942).
+2026-05-04 02:17:20,580 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 02:17:20,609 - INFO - Training on 1118 features.
+2026-05-04 02:17:20,635 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 02:17:20,638 - INFO - EBM lib loading.
+2026-05-04 02:17:20,638 - INFO - Finding library for Linux, x86_64, bitsize=64, debug=False
+2026-05-04 02:17:20,638 - INFO - Loading EBM library /home/nair/anaconda3/envs/ecg_research/lib/python3.10/site-packages/interpret/utils/../root/bld/lib/libebm_linux_x64.so
+2026-05-04 02:17:24,837 - INFO - Creating native dataset
+2026-05-04 02:20:14,803 - INFO - Creating native dataset
+2026-05-04 02:20:15,203 - INFO - Estimating with FAST
+2026-05-04 02:22:54,026 - INFO - Start boosting
+2026-05-04 02:22:54,026 - INFO - Booster allocation start
+2026-05-04 02:22:54,047 - INFO - Booster allocation end
+2026-05-04 02:22:54,080 - INFO - Deallocation boosting start
+2026-05-04 02:22:54,080 - INFO - Deallocation boosting end
+2026-05-04 02:22:54,766 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_canonical_target_MI_20260504_022254.joblib
+2026-05-04 02:22:54,766 - INFO - Predicting on Test Set...
+2026-05-04 02:22:54,919 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_canonical_target_MI_20260504_022254.metadata.json
+2026-05-04 02:22:55,095 - INFO - Binary operating point for target_MI: calibration=isotonic_oof, threshold=0.200
+2026-05-04 02:22:55,119 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_benchmark_canonical_target_MI.csv
+2026-05-04 02:22:55,121 - INFO - Computing global metrics...
+2026-05-04 02:22:58,252 - INFO - Auditing clinical subgroups...
+2026-05-04 02:22:58,297 - INFO - Auditing confounders...
+2026-05-04 02:22:58,351 - INFO - Auditing fairness...
+2026-05-04 02:22:58,468 - INFO - Auditing device bias...
+2026-05-04 02:22:58,571 - INFO - Run Benchmark_Canonical Complete. AUROC: 0.9364. Elapsed: 6.6 min
+2026-05-04 02:22:58,597 - INFO - Resume executing missing row: Run=Rigorous_CanonicalAblation, Target=target_MI
+2026-05-04 02:22:58,597 - INFO - --- Starting Run: Rigorous_CanonicalAblation (Ablation=True, Target=target_MI) ---
+2026-05-04 02:22:58,606 - INFO - Splitting data and applying range cleaning...
+2026-05-04 02:22:58,748 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 02:22:58,752 - INFO - --- Starting Validation ---
+2026-05-04 02:22:58,753 - INFO - Counts: Train=17184, Val=2156, Test=2172, Total=21512
+2026-05-04 02:22:58,753 - INFO - Checking patient overlap...
+2026-05-04 02:22:58,754 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 02:22:58,755 - INFO - Split Train: Anterior=2463, Inferior=2617
+2026-05-04 02:22:58,755 - INFO - Split Val: Anterior=306, Inferior=326
+2026-05-04 02:22:58,756 - INFO - Split Test: Anterior=306, Inferior=327
+2026-05-04 02:22:58,760 - INFO - Split sizes for target_MI: train=17184, val=2156, test=2172
+2026-05-04 02:22:59,160 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 02:22:59,160 - INFO - Dropping 7 constant/near-constant modelable columns.
+2026-05-04 02:22:59,160 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 02:22:59,222 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 02:23:58,821 - INFO - Dynamic Correlation Filter dropping 942 highly collinear features (>0.85).
+2026-05-04 02:23:58,829 - INFO - Selected 1107 features (based on train split; pre_corr=2049, corr_drop=942).
+2026-05-04 02:23:58,917 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 02:23:58,945 - INFO - Training on 1107 features.
+2026-05-04 02:23:58,969 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 02:24:03,151 - INFO - Creating native dataset
+2026-05-04 02:26:53,873 - INFO - Creating native dataset
+2026-05-04 02:26:54,261 - INFO - Estimating with FAST
+2026-05-04 02:29:29,155 - INFO - Start boosting
+2026-05-04 02:29:29,155 - INFO - Booster allocation start
+2026-05-04 02:29:29,176 - INFO - Booster allocation end
+2026-05-04 02:29:29,210 - INFO - Deallocation boosting start
+2026-05-04 02:29:29,210 - INFO - Deallocation boosting end
+2026-05-04 02:29:29,883 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_canonicalablation_target_MI_20260504_022929.joblib
+2026-05-04 02:29:29,883 - INFO - Predicting on Test Set...
+2026-05-04 02:29:30,033 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_canonicalablation_target_MI_20260504_022929.metadata.json
+2026-05-04 02:29:30,202 - INFO - Binary operating point for target_MI: calibration=isotonic_oof, threshold=0.234
+2026-05-04 02:29:30,204 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_canonicalablation_target_MI.csv
+2026-05-04 02:29:30,209 - INFO - Computing global metrics...
+2026-05-04 02:29:33,333 - INFO - Auditing clinical subgroups...
+2026-05-04 02:29:33,373 - INFO - Auditing confounders...
+2026-05-04 02:29:33,427 - INFO - Auditing fairness...
+2026-05-04 02:29:33,545 - INFO - Auditing device bias...
+2026-05-04 02:29:33,645 - INFO - Run Rigorous_CanonicalAblation Complete. AUROC: 0.9339. Elapsed: 6.6 min
+2026-05-04 02:29:33,671 - INFO - Resume executing missing row: Run=Benchmark_Paired, Target=target_MI
+2026-05-04 02:29:33,671 - INFO - --- Starting Run: Benchmark_Paired (Ablation=False, Target=target_MI) ---
+2026-05-04 02:29:33,706 - INFO - --- Starting Validation ---
+2026-05-04 02:29:33,706 - INFO - Counts: Train=17176, Val=2158, Test=2178, Total=21512
+2026-05-04 02:29:33,706 - INFO - Checking patient overlap...
+2026-05-04 02:29:33,709 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 02:29:33,710 - INFO - Split Train: Anterior=2457, Inferior=2641
+2026-05-04 02:29:33,710 - INFO - Split Val: Anterior=327, Inferior=301
+2026-05-04 02:29:33,710 - INFO - Split Test: Anterior=291, Inferior=328
+2026-05-04 02:29:33,714 - INFO - Split sizes for target_MI: train=17176, val=2158, test=2178
+2026-05-04 02:29:34,102 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 02:29:34,102 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 02:29:34,102 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 02:29:34,163 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=11).
+2026-05-04 02:30:33,812 - INFO - Dynamic Correlation Filter dropping 939 highly collinear features (>0.85).
+2026-05-04 02:30:33,821 - INFO - Selected 1121 features (based on train split; pre_corr=2060, corr_drop=939).
+2026-05-04 02:30:33,910 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 02:30:33,938 - INFO - Training on 1121 features.
+2026-05-04 02:30:33,963 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 02:30:38,170 - INFO - Creating native dataset
+2026-05-04 02:33:27,442 - INFO - Creating native dataset
+2026-05-04 02:33:27,842 - INFO - Estimating with FAST
+2026-05-04 02:36:06,164 - INFO - Start boosting
+2026-05-04 02:36:06,165 - INFO - Booster allocation start
+2026-05-04 02:36:06,186 - INFO - Booster allocation end
+2026-05-04 02:36:06,219 - INFO - Deallocation boosting start
+2026-05-04 02:36:06,219 - INFO - Deallocation boosting end
+2026-05-04 02:36:06,909 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_paired_target_MI_20260504_023606.joblib
+2026-05-04 02:36:06,909 - INFO - Predicting on Test Set...
+2026-05-04 02:36:07,061 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_paired_target_MI_20260504_023606.metadata.json
+2026-05-04 02:36:07,231 - INFO - Binary operating point for target_MI: calibration=isotonic_oof, threshold=0.200
+2026-05-04 02:36:07,233 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_benchmark_paired_target_MI.csv
+2026-05-04 02:36:07,236 - INFO - Computing global metrics...
+2026-05-04 02:36:10,360 - INFO - Auditing clinical subgroups...
+2026-05-04 02:36:10,403 - INFO - Auditing confounders...
+2026-05-04 02:36:10,455 - INFO - Auditing fairness...
+2026-05-04 02:36:10,572 - INFO - Auditing device bias...
+2026-05-04 02:36:10,673 - INFO - Run Benchmark_Paired Complete. AUROC: 0.9503. Elapsed: 6.6 min
+2026-05-04 02:36:10,688 - INFO - Resume executing missing row: Run=Rigorous_AblationOnly, Target=target_MI
+2026-05-04 02:36:10,688 - INFO - --- Starting Run: Rigorous_AblationOnly (Ablation=True, Target=target_MI) ---
+2026-05-04 02:36:10,722 - INFO - --- Starting Validation ---
+2026-05-04 02:36:10,722 - INFO - Counts: Train=17176, Val=2158, Test=2178, Total=21512
+2026-05-04 02:36:10,722 - INFO - Checking patient overlap...
+2026-05-04 02:36:10,725 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 02:36:10,725 - INFO - Split Train: Anterior=2457, Inferior=2641
+2026-05-04 02:36:10,726 - INFO - Split Val: Anterior=327, Inferior=301
+2026-05-04 02:36:10,726 - INFO - Split Test: Anterior=291, Inferior=328
+2026-05-04 02:36:10,732 - INFO - Split sizes for target_MI: train=17176, val=2158, test=2178
+2026-05-04 02:36:11,122 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 02:36:11,122 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 02:36:11,122 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 02:36:11,186 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 02:37:10,785 - INFO - Dynamic Correlation Filter dropping 939 highly collinear features (>0.85).
+2026-05-04 02:37:10,794 - INFO - Selected 1110 features (based on train split; pre_corr=2049, corr_drop=939).
+2026-05-04 02:37:10,882 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 02:37:10,910 - INFO - Training on 1110 features.
+2026-05-04 02:37:10,934 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 02:37:15,127 - INFO - Creating native dataset
+2026-05-04 02:40:02,843 - INFO - Creating native dataset
+2026-05-04 02:40:03,234 - INFO - Estimating with FAST
+2026-05-04 02:42:39,269 - INFO - Start boosting
+2026-05-04 02:42:39,269 - INFO - Booster allocation start
+2026-05-04 02:42:39,290 - INFO - Booster allocation end
+2026-05-04 02:42:39,323 - INFO - Deallocation boosting start
+2026-05-04 02:42:39,323 - INFO - Deallocation boosting end
+2026-05-04 02:42:39,972 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_ablationonly_target_MI_20260504_024239.joblib
+2026-05-04 02:42:39,972 - INFO - Predicting on Test Set...
+2026-05-04 02:42:40,151 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_ablationonly_target_MI_20260504_024239.metadata.json
+2026-05-04 02:42:40,318 - INFO - Binary operating point for target_MI: calibration=isotonic_oof, threshold=0.239
+2026-05-04 02:42:40,321 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_ablationonly_target_MI.csv
+2026-05-04 02:42:40,324 - INFO - Computing global metrics...
+2026-05-04 02:42:43,455 - INFO - Auditing clinical subgroups...
+2026-05-04 02:42:43,492 - INFO - Auditing confounders...
+2026-05-04 02:42:43,548 - INFO - Auditing fairness...
+2026-05-04 02:42:43,663 - INFO - Auditing device bias...
+2026-05-04 02:42:43,763 - INFO - Run Rigorous_AblationOnly Complete. AUROC: 0.9502. Elapsed: 6.6 min
+2026-05-04 02:42:43,777 - INFO - Resume executing missing row: Run=Rigorous_Full, Target=target_MI
+2026-05-04 02:42:43,777 - INFO - --- Starting Run: Rigorous_Full (Ablation=True, Target=target_MI) ---
+2026-05-04 02:42:43,812 - INFO - --- Starting Validation ---
+2026-05-04 02:42:43,812 - INFO - Counts: Train=17176, Val=2158, Test=2178, Total=21512
+2026-05-04 02:42:43,812 - INFO - Checking patient overlap...
+2026-05-04 02:42:43,814 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 02:42:43,815 - INFO - Split Train: Anterior=2457, Inferior=2641
+2026-05-04 02:42:43,815 - INFO - Split Val: Anterior=327, Inferior=301
+2026-05-04 02:42:43,815 - INFO - Split Test: Anterior=291, Inferior=328
+2026-05-04 02:42:43,820 - INFO - Split sizes for target_MI: train=17176, val=2158, test=2178
+2026-05-04 02:42:43,845 - INFO - Device harmonization: harmonizing 2066 numeric features and passing through 19 non-numeric features unchanged.
+2026-05-04 02:42:44,647 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-04 02:42:45,915 - INFO - Feature selection is using the harmonized train representation so pruning matches the device-normalized model inputs (basis=all_train_unsupervised).
+2026-05-04 02:42:46,355 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 02:42:46,355 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 02:42:46,355 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 02:42:46,397 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 02:43:46,060 - INFO - Dynamic Correlation Filter dropping 921 highly collinear features (>0.85).
+2026-05-04 02:43:46,068 - INFO - Selected 1128 features (based on train split; pre_corr=2049, corr_drop=921).
+2026-05-04 02:43:46,468 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-04 02:43:46,996 - INFO - Harmonization metadata saved to /home/nair/Downloads/ptbxl-mi/results/harmonization_rigorous_full_target_MI.json
+2026-05-04 02:43:46,996 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 02:43:47,078 - INFO - Training on 1128 features.
+2026-05-04 02:43:47,101 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 02:43:54,011 - INFO - Creating native dataset
+2026-05-04 02:47:57,268 - INFO - Creating native dataset
+2026-05-04 02:47:57,746 - INFO - Estimating with FAST
+2026-05-04 02:50:39,354 - INFO - Start boosting
+2026-05-04 02:50:39,354 - INFO - Booster allocation start
+2026-05-04 02:50:39,375 - INFO - Booster allocation end
+2026-05-04 02:50:39,409 - INFO - Deallocation boosting start
+2026-05-04 02:50:39,409 - INFO - Deallocation boosting end
+2026-05-04 02:50:40,079 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_full_target_MI_20260504_025039.joblib
+2026-05-04 02:50:40,079 - INFO - Predicting on Test Set...
+2026-05-04 02:50:40,290 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_full_target_MI_20260504_025039.metadata.json
+2026-05-04 02:50:40,457 - INFO - Binary operating point for target_MI: calibration=isotonic_oof, threshold=0.204
+2026-05-04 02:50:40,460 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_full_target_MI.csv
+2026-05-04 02:50:40,462 - INFO - Computing global metrics...
+2026-05-04 02:50:43,567 - INFO - Auditing clinical subgroups...
+2026-05-04 02:50:43,605 - INFO - Auditing confounders...
+2026-05-04 02:50:43,658 - INFO - Auditing fairness...
+2026-05-04 02:50:43,775 - INFO - Auditing device bias...
+2026-05-04 02:50:43,874 - INFO - Run Rigorous_Full Complete. AUROC: 0.9461. Elapsed: 8.0 min
+2026-05-04 02:50:43,907 - INFO - Generating target-aware grouped splits for anatomic_MI (classes=[0, 1], min_class=5286, n_splits=10).
+2026-05-04 02:50:49,282 - INFO - Splitting data and applying range cleaning...
+2026-05-04 02:50:49,388 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 02:50:49,395 - INFO - anatomic_MI: selected first class-covered target-aware split from attempt 1/12.
+2026-05-04 02:50:49,395 - INFO - Resume executing missing row: Run=Benchmark_Canonical, Target=anatomic_MI
+2026-05-04 02:50:49,395 - INFO - --- Starting Run: Benchmark_Canonical (Ablation=False, Target=anatomic_MI) ---
+2026-05-04 02:50:49,405 - INFO - Splitting data and applying range cleaning...
+2026-05-04 02:50:49,544 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 02:50:49,550 - INFO - --- Starting Validation ---
+2026-05-04 02:50:49,550 - INFO - Counts: Train=17184, Val=2156, Test=2172, Total=21512
+2026-05-04 02:50:49,550 - INFO - Checking patient overlap...
+2026-05-04 02:50:49,552 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 02:50:49,553 - INFO - Split Train: Anterior=2463, Inferior=2617
+2026-05-04 02:50:49,553 - INFO - Split Val: Anterior=306, Inferior=326
+2026-05-04 02:50:49,554 - INFO - Split Test: Anterior=306, Inferior=327
+2026-05-04 02:50:49,558 - INFO - Split sizes for anatomic_MI: train=17184, val=2156, test=2172
+2026-05-04 02:50:49,953 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 02:50:49,953 - INFO - Dropping 7 constant/near-constant modelable columns.
+2026-05-04 02:50:49,953 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 02:50:50,016 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=11).
+2026-05-04 02:51:49,496 - INFO - Dynamic Correlation Filter dropping 939 highly collinear features (>0.85).
+2026-05-04 02:51:49,504 - INFO - Selected 1121 features (based on train split; pre_corr=2060, corr_drop=939).
+2026-05-04 02:51:49,593 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 02:51:49,620 - INFO - Training on 1121 features.
+2026-05-04 02:51:49,644 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 02:51:53,859 - INFO - Creating native dataset
+2026-05-04 02:54:45,945 - INFO - Creating native dataset
+2026-05-04 02:54:46,346 - INFO - Estimating with FAST
+2026-05-04 02:57:24,935 - INFO - Start boosting
+2026-05-04 02:57:24,935 - INFO - Booster allocation start
+2026-05-04 02:57:24,956 - INFO - Booster allocation end
+2026-05-04 02:57:24,989 - INFO - Deallocation boosting start
+2026-05-04 02:57:24,989 - INFO - Deallocation boosting end
+2026-05-04 02:57:25,641 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_canonical_anatomic_MI_20260504_025725.joblib
+2026-05-04 02:57:25,641 - INFO - Predicting on Test Set...
+2026-05-04 02:57:25,826 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_canonical_anatomic_MI_20260504_025725.metadata.json
+2026-05-04 02:57:25,994 - INFO - Binary operating point for anatomic_MI: calibration=isotonic_oof, threshold=0.173
+2026-05-04 02:57:25,996 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_benchmark_canonical_anatomic_MI.csv
+2026-05-04 02:57:25,999 - INFO - Computing global metrics...
+2026-05-04 02:57:29,121 - INFO - Auditing clinical subgroups...
+2026-05-04 02:57:29,162 - INFO - Auditing confounders...
+2026-05-04 02:57:29,218 - INFO - Auditing fairness...
+2026-05-04 02:57:29,338 - INFO - Auditing device bias...
+2026-05-04 02:57:29,441 - INFO - Run Benchmark_Canonical Complete. AUROC: 0.9362. Elapsed: 6.7 min
+2026-05-04 02:57:29,462 - INFO - Resume executing missing row: Run=Rigorous_CanonicalAblation, Target=anatomic_MI
+2026-05-04 02:57:29,462 - INFO - --- Starting Run: Rigorous_CanonicalAblation (Ablation=True, Target=anatomic_MI) ---
+2026-05-04 02:57:29,471 - INFO - Splitting data and applying range cleaning...
+2026-05-04 02:57:29,613 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 02:57:29,618 - INFO - --- Starting Validation ---
+2026-05-04 02:57:29,618 - INFO - Counts: Train=17184, Val=2156, Test=2172, Total=21512
+2026-05-04 02:57:29,618 - INFO - Checking patient overlap...
+2026-05-04 02:57:29,621 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 02:57:29,622 - INFO - Split Train: Anterior=2463, Inferior=2617
+2026-05-04 02:57:29,623 - INFO - Split Val: Anterior=306, Inferior=326
+2026-05-04 02:57:29,623 - INFO - Split Test: Anterior=306, Inferior=327
+2026-05-04 02:57:29,628 - INFO - Split sizes for anatomic_MI: train=17184, val=2156, test=2172
+2026-05-04 02:57:30,020 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 02:57:30,020 - INFO - Dropping 7 constant/near-constant modelable columns.
+2026-05-04 02:57:30,025 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 02:57:30,085 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 02:58:29,634 - INFO - Dynamic Correlation Filter dropping 939 highly collinear features (>0.85).
+2026-05-04 02:58:29,642 - INFO - Selected 1110 features (based on train split; pre_corr=2049, corr_drop=939).
+2026-05-04 02:58:29,729 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 02:58:29,757 - INFO - Training on 1110 features.
+2026-05-04 02:58:29,780 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 02:58:33,962 - INFO - Creating native dataset
+2026-05-04 03:01:25,193 - INFO - Creating native dataset
+2026-05-04 03:01:25,584 - INFO - Estimating with FAST
+2026-05-04 03:04:01,338 - INFO - Start boosting
+2026-05-04 03:04:01,338 - INFO - Booster allocation start
+2026-05-04 03:04:01,358 - INFO - Booster allocation end
+2026-05-04 03:04:01,392 - INFO - Deallocation boosting start
+2026-05-04 03:04:01,392 - INFO - Deallocation boosting end
+2026-05-04 03:04:02,032 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_canonicalablation_anatomic_MI_20260504_030401.joblib
+2026-05-04 03:04:02,032 - INFO - Predicting on Test Set...
+2026-05-04 03:04:02,212 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_canonicalablation_anatomic_MI_20260504_030401.metadata.json
+2026-05-04 03:04:02,378 - INFO - Binary operating point for anatomic_MI: calibration=isotonic_oof, threshold=0.185
+2026-05-04 03:04:02,380 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_canonicalablation_anatomic_MI.csv
+2026-05-04 03:04:02,383 - INFO - Computing global metrics...
+2026-05-04 03:04:05,524 - INFO - Auditing clinical subgroups...
+2026-05-04 03:04:05,564 - INFO - Auditing confounders...
+2026-05-04 03:04:05,621 - INFO - Auditing fairness...
+2026-05-04 03:04:05,738 - INFO - Auditing device bias...
+2026-05-04 03:04:05,840 - INFO - Run Rigorous_CanonicalAblation Complete. AUROC: 0.9316. Elapsed: 6.6 min
+2026-05-04 03:04:05,862 - INFO - Resume executing missing row: Run=Benchmark_Paired, Target=anatomic_MI
+2026-05-04 03:04:05,862 - INFO - --- Starting Run: Benchmark_Paired (Ablation=False, Target=anatomic_MI) ---
+2026-05-04 03:04:05,896 - INFO - --- Starting Validation ---
+2026-05-04 03:04:05,896 - INFO - Counts: Train=17223, Val=2143, Test=2146, Total=21512
+2026-05-04 03:04:05,896 - INFO - Checking patient overlap...
+2026-05-04 03:04:05,899 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 03:04:05,900 - INFO - Split Train: Anterior=2458, Inferior=2587
+2026-05-04 03:04:05,900 - INFO - Split Val: Anterior=318, Inferior=365
+2026-05-04 03:04:05,901 - INFO - Split Test: Anterior=299, Inferior=318
+2026-05-04 03:04:05,906 - INFO - Split sizes for anatomic_MI: train=17223, val=2143, test=2146
+2026-05-04 03:04:06,303 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 03:04:06,303 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 03:04:06,303 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 03:04:06,364 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=11).
+2026-05-04 03:05:05,979 - INFO - Dynamic Correlation Filter dropping 952 highly collinear features (>0.85).
+2026-05-04 03:05:05,988 - INFO - Selected 1108 features (based on train split; pre_corr=2060, corr_drop=952).
+2026-05-04 03:05:06,076 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 03:05:06,104 - INFO - Training on 1108 features.
+2026-05-04 03:05:06,126 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 03:05:10,295 - INFO - Creating native dataset
+2026-05-04 03:07:57,048 - INFO - Creating native dataset
+2026-05-04 03:07:57,447 - INFO - Estimating with FAST
+2026-05-04 03:10:29,810 - INFO - Start boosting
+2026-05-04 03:10:29,810 - INFO - Booster allocation start
+2026-05-04 03:10:29,831 - INFO - Booster allocation end
+2026-05-04 03:10:29,864 - INFO - Deallocation boosting start
+2026-05-04 03:10:29,864 - INFO - Deallocation boosting end
+2026-05-04 03:10:30,515 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_paired_anatomic_MI_20260504_031030.joblib
+2026-05-04 03:10:30,516 - INFO - Predicting on Test Set...
+2026-05-04 03:10:30,698 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_paired_anatomic_MI_20260504_031030.metadata.json
+2026-05-04 03:10:30,866 - INFO - Binary operating point for anatomic_MI: calibration=isotonic_oof, threshold=0.247
+2026-05-04 03:10:30,869 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_benchmark_paired_anatomic_MI.csv
+2026-05-04 03:10:30,872 - INFO - Computing global metrics...
+2026-05-04 03:10:34,005 - INFO - Auditing clinical subgroups...
+2026-05-04 03:10:34,047 - INFO - Auditing confounders...
+2026-05-04 03:10:34,101 - INFO - Auditing fairness...
+2026-05-04 03:10:34,217 - INFO - Auditing device bias...
+2026-05-04 03:10:34,320 - INFO - Run Benchmark_Paired Complete. AUROC: 0.9482. Elapsed: 6.5 min
+2026-05-04 03:10:34,336 - INFO - Resume executing missing row: Run=Rigorous_AblationOnly, Target=anatomic_MI
+2026-05-04 03:10:34,337 - INFO - --- Starting Run: Rigorous_AblationOnly (Ablation=True, Target=anatomic_MI) ---
+2026-05-04 03:10:34,371 - INFO - --- Starting Validation ---
+2026-05-04 03:10:34,371 - INFO - Counts: Train=17223, Val=2143, Test=2146, Total=21512
+2026-05-04 03:10:34,371 - INFO - Checking patient overlap...
+2026-05-04 03:10:34,374 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 03:10:34,375 - INFO - Split Train: Anterior=2458, Inferior=2587
+2026-05-04 03:10:34,375 - INFO - Split Val: Anterior=318, Inferior=365
+2026-05-04 03:10:34,375 - INFO - Split Test: Anterior=299, Inferior=318
+2026-05-04 03:10:34,379 - INFO - Split sizes for anatomic_MI: train=17223, val=2143, test=2146
+2026-05-04 03:10:34,777 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 03:10:34,777 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 03:10:34,777 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 03:10:34,838 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 03:11:34,376 - INFO - Dynamic Correlation Filter dropping 952 highly collinear features (>0.85).
+2026-05-04 03:11:34,386 - INFO - Selected 1097 features (based on train split; pre_corr=2049, corr_drop=952).
+2026-05-04 03:11:34,473 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 03:11:34,500 - INFO - Training on 1097 features.
+2026-05-04 03:11:34,522 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 03:11:38,670 - INFO - Creating native dataset
+2026-05-04 03:14:23,544 - INFO - Creating native dataset
+2026-05-04 03:14:23,931 - INFO - Estimating with FAST
+2026-05-04 03:16:53,799 - INFO - Start boosting
+2026-05-04 03:16:53,800 - INFO - Booster allocation start
+2026-05-04 03:16:53,820 - INFO - Booster allocation end
+2026-05-04 03:16:53,853 - INFO - Deallocation boosting start
+2026-05-04 03:16:53,853 - INFO - Deallocation boosting end
+2026-05-04 03:16:54,486 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_ablationonly_anatomic_MI_20260504_031654.joblib
+2026-05-04 03:16:54,486 - INFO - Predicting on Test Set...
+2026-05-04 03:16:54,668 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_ablationonly_anatomic_MI_20260504_031654.metadata.json
+2026-05-04 03:16:54,837 - INFO - Binary operating point for anatomic_MI: calibration=isotonic_oof, threshold=0.264
+2026-05-04 03:16:54,839 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_ablationonly_anatomic_MI.csv
+2026-05-04 03:16:54,842 - INFO - Computing global metrics...
+2026-05-04 03:16:57,980 - INFO - Auditing clinical subgroups...
+2026-05-04 03:16:58,021 - INFO - Auditing confounders...
+2026-05-04 03:16:58,076 - INFO - Auditing fairness...
+2026-05-04 03:16:58,194 - INFO - Auditing device bias...
+2026-05-04 03:16:58,297 - INFO - Run Rigorous_AblationOnly Complete. AUROC: 0.9437. Elapsed: 6.4 min
+2026-05-04 03:16:58,313 - INFO - Resume executing missing row: Run=Rigorous_Full, Target=anatomic_MI
+2026-05-04 03:16:58,313 - INFO - --- Starting Run: Rigorous_Full (Ablation=True, Target=anatomic_MI) ---
+2026-05-04 03:16:58,348 - INFO - --- Starting Validation ---
+2026-05-04 03:16:58,349 - INFO - Counts: Train=17223, Val=2143, Test=2146, Total=21512
+2026-05-04 03:16:58,349 - INFO - Checking patient overlap...
+2026-05-04 03:16:58,351 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 03:16:58,352 - INFO - Split Train: Anterior=2458, Inferior=2587
+2026-05-04 03:16:58,353 - INFO - Split Val: Anterior=318, Inferior=365
+2026-05-04 03:16:58,354 - INFO - Split Test: Anterior=299, Inferior=318
+2026-05-04 03:16:58,360 - INFO - Split sizes for anatomic_MI: train=17223, val=2143, test=2146
+2026-05-04 03:16:58,383 - INFO - Device harmonization: harmonizing 2066 numeric features and passing through 19 non-numeric features unchanged.
+2026-05-04 03:16:59,129 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-04 03:17:00,293 - INFO - Feature selection is using the harmonized train representation so pruning matches the device-normalized model inputs (basis=all_train_unsupervised).
+2026-05-04 03:17:00,749 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 03:17:00,749 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 03:17:00,749 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 03:17:00,789 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 03:18:00,461 - INFO - Dynamic Correlation Filter dropping 922 highly collinear features (>0.85).
+2026-05-04 03:18:00,471 - INFO - Selected 1127 features (based on train split; pre_corr=2049, corr_drop=922).
+2026-05-04 03:18:00,863 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-04 03:18:01,397 - INFO - Harmonization metadata saved to /home/nair/Downloads/ptbxl-mi/results/harmonization_rigorous_full_anatomic_MI.json
+2026-05-04 03:18:01,397 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 03:18:01,475 - INFO - Training on 1127 features.
+2026-05-04 03:18:01,499 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 03:18:08,346 - INFO - Creating native dataset
+2026-05-04 03:22:03,549 - INFO - Creating native dataset
+2026-05-04 03:22:04,028 - INFO - Estimating with FAST
+2026-05-04 03:24:42,631 - INFO - Start boosting
+2026-05-04 03:24:42,631 - INFO - Booster allocation start
+2026-05-04 03:24:42,653 - INFO - Booster allocation end
+2026-05-04 03:24:42,687 - INFO - Deallocation boosting start
+2026-05-04 03:24:42,687 - INFO - Deallocation boosting end
+2026-05-04 03:24:43,389 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_full_anatomic_MI_20260504_032443.joblib
+2026-05-04 03:24:43,389 - INFO - Predicting on Test Set...
+2026-05-04 03:24:43,566 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_full_anatomic_MI_20260504_032443.metadata.json
+2026-05-04 03:24:43,733 - INFO - Binary operating point for anatomic_MI: calibration=isotonic_oof, threshold=0.211
+2026-05-04 03:24:43,735 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_full_anatomic_MI.csv
+2026-05-04 03:24:43,738 - INFO - Computing global metrics...
+2026-05-04 03:24:46,858 - INFO - Auditing clinical subgroups...
+2026-05-04 03:24:46,898 - INFO - Auditing confounders...
+2026-05-04 03:24:46,952 - INFO - Auditing fairness...
+2026-05-04 03:24:47,068 - INFO - Auditing device bias...
+2026-05-04 03:24:47,172 - INFO - Run Rigorous_Full Complete. AUROC: 0.9407. Elapsed: 7.8 min
+2026-05-04 03:24:47,209 - INFO - Generating target-aware grouped splits for injury_pattern_MI (classes=[0, 1], min_class=323, n_splits=10).
+2026-05-04 03:24:52,591 - INFO - Splitting data and applying range cleaning...
+2026-05-04 03:24:52,700 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 03:24:52,706 - INFO - injury_pattern_MI: selected first class-covered target-aware split from attempt 1/12.
+2026-05-04 03:24:52,706 - INFO - Resume executing missing row: Run=Benchmark_Canonical, Target=injury_pattern_MI
+2026-05-04 03:24:52,706 - INFO - --- Starting Run: Benchmark_Canonical (Ablation=False, Target=injury_pattern_MI) ---
+2026-05-04 03:24:52,716 - INFO - Splitting data and applying range cleaning...
+2026-05-04 03:24:52,856 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 03:24:52,863 - INFO - --- Starting Validation ---
+2026-05-04 03:24:52,863 - INFO - Counts: Train=17184, Val=2156, Test=2172, Total=21512
+2026-05-04 03:24:52,863 - INFO - Checking patient overlap...
+2026-05-04 03:24:52,865 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 03:24:52,865 - INFO - Split Train: Anterior=2463, Inferior=2617
+2026-05-04 03:24:52,866 - INFO - Split Val: Anterior=306, Inferior=326
+2026-05-04 03:24:52,866 - INFO - Split Test: Anterior=306, Inferior=327
+2026-05-04 03:24:52,870 - INFO - Split sizes for injury_pattern_MI: train=17184, val=2156, test=2172
+2026-05-04 03:24:53,258 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 03:24:53,258 - INFO - Dropping 7 constant/near-constant modelable columns.
+2026-05-04 03:24:53,258 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 03:24:53,319 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=11).
+2026-05-04 03:25:53,210 - INFO - Dynamic Correlation Filter dropping 936 highly collinear features (>0.85).
+2026-05-04 03:25:53,219 - INFO - Selected 1124 features (based on train split; pre_corr=2060, corr_drop=936).
+2026-05-04 03:25:53,307 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 03:25:53,335 - INFO - Training on 1124 features.
+2026-05-04 03:25:53,359 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 03:25:57,620 - INFO - Creating native dataset
+2026-05-04 03:27:49,027 - INFO - Creating native dataset
+2026-05-04 03:27:49,429 - INFO - Estimating with FAST
+2026-05-04 03:30:26,804 - INFO - Start boosting
+2026-05-04 03:30:26,804 - INFO - Booster allocation start
+2026-05-04 03:30:26,825 - INFO - Booster allocation end
+2026-05-04 03:30:26,858 - INFO - Deallocation boosting start
+2026-05-04 03:30:26,858 - INFO - Deallocation boosting end
+2026-05-04 03:30:27,546 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_canonical_injury_pattern_MI_20260504_033027.joblib
+2026-05-04 03:30:27,546 - INFO - Predicting on Test Set...
+2026-05-04 03:30:27,701 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_canonical_injury_pattern_MI_20260504_033027.metadata.json
+2026-05-04 03:30:27,868 - INFO - Binary operating point for injury_pattern_MI: calibration=isotonic_oof, threshold=0.108
+2026-05-04 03:30:27,870 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_benchmark_canonical_injury_pattern_MI.csv
+2026-05-04 03:30:27,873 - INFO - Computing global metrics...
+2026-05-04 03:30:30,960 - INFO - Auditing clinical subgroups...
+2026-05-04 03:30:30,986 - WARNING - Anterior subgroup size (31) < 50. Metrics may be unreliable.
+2026-05-04 03:30:30,995 - WARNING - Inferior subgroup size (11) < 50. Metrics may be unreliable.
+2026-05-04 03:30:31,002 - INFO - Auditing confounders...
+2026-05-04 03:30:31,057 - INFO - Auditing fairness...
+2026-05-04 03:30:31,175 - INFO - Auditing device bias...
+2026-05-04 03:30:31,277 - INFO - Run Benchmark_Canonical Complete. AUROC: 0.9734. Elapsed: 5.6 min
+2026-05-04 03:30:31,300 - INFO - Resume executing missing row: Run=Rigorous_CanonicalAblation, Target=injury_pattern_MI
+2026-05-04 03:30:31,300 - INFO - --- Starting Run: Rigorous_CanonicalAblation (Ablation=True, Target=injury_pattern_MI) ---
+2026-05-04 03:30:31,309 - INFO - Splitting data and applying range cleaning...
+2026-05-04 03:30:31,450 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 03:30:31,454 - INFO - --- Starting Validation ---
+2026-05-04 03:30:31,454 - INFO - Counts: Train=17184, Val=2156, Test=2172, Total=21512
+2026-05-04 03:30:31,454 - INFO - Checking patient overlap...
+2026-05-04 03:30:31,456 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 03:30:31,457 - INFO - Split Train: Anterior=2463, Inferior=2617
+2026-05-04 03:30:31,457 - INFO - Split Val: Anterior=306, Inferior=326
+2026-05-04 03:30:31,457 - INFO - Split Test: Anterior=306, Inferior=327
+2026-05-04 03:30:31,461 - INFO - Split sizes for injury_pattern_MI: train=17184, val=2156, test=2172
+2026-05-04 03:30:31,856 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 03:30:31,856 - INFO - Dropping 7 constant/near-constant modelable columns.
+2026-05-04 03:30:31,856 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 03:30:31,918 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 03:31:31,724 - INFO - Dynamic Correlation Filter dropping 936 highly collinear features (>0.85).
+2026-05-04 03:31:31,735 - INFO - Selected 1113 features (based on train split; pre_corr=2049, corr_drop=936).
+2026-05-04 03:31:31,821 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 03:31:31,849 - INFO - Training on 1113 features.
+2026-05-04 03:31:31,872 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 03:31:36,146 - INFO - Creating native dataset
+2026-05-04 03:33:25,907 - INFO - Creating native dataset
+2026-05-04 03:33:26,298 - INFO - Estimating with FAST
+2026-05-04 03:36:01,017 - INFO - Start boosting
+2026-05-04 03:36:01,017 - INFO - Booster allocation start
+2026-05-04 03:36:01,038 - INFO - Booster allocation end
+2026-05-04 03:36:01,070 - INFO - Deallocation boosting start
+2026-05-04 03:36:01,071 - INFO - Deallocation boosting end
+2026-05-04 03:36:01,725 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_canonicalablation_injury_pattern_MI_20260504_033601.joblib
+2026-05-04 03:36:01,725 - INFO - Predicting on Test Set...
+2026-05-04 03:36:01,906 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_canonicalablation_injury_pattern_MI_20260504_033601.metadata.json
+2026-05-04 03:36:02,072 - INFO - Binary operating point for injury_pattern_MI: calibration=isotonic_oof, threshold=0.057
+2026-05-04 03:36:02,075 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_canonicalablation_injury_pattern_MI.csv
+2026-05-04 03:36:02,077 - INFO - Computing global metrics...
+2026-05-04 03:36:05,150 - INFO - Auditing clinical subgroups...
+2026-05-04 03:36:05,176 - WARNING - Anterior subgroup size (31) < 50. Metrics may be unreliable.
+2026-05-04 03:36:05,187 - WARNING - Inferior subgroup size (11) < 50. Metrics may be unreliable.
+2026-05-04 03:36:05,192 - INFO - Auditing confounders...
+2026-05-04 03:36:05,245 - INFO - Auditing fairness...
+2026-05-04 03:36:05,366 - INFO - Auditing device bias...
+2026-05-04 03:36:05,467 - INFO - Run Rigorous_CanonicalAblation Complete. AUROC: 0.9716. Elapsed: 5.6 min
+2026-05-04 03:36:05,490 - INFO - Resume executing missing row: Run=Benchmark_Paired, Target=injury_pattern_MI
+2026-05-04 03:36:05,491 - INFO - --- Starting Run: Benchmark_Paired (Ablation=False, Target=injury_pattern_MI) ---
+2026-05-04 03:36:05,527 - INFO - --- Starting Validation ---
+2026-05-04 03:36:05,527 - INFO - Counts: Train=17211, Val=2146, Test=2155, Total=21512
+2026-05-04 03:36:05,527 - INFO - Checking patient overlap...
+2026-05-04 03:36:05,530 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 03:36:05,531 - INFO - Split Train: Anterior=2485, Inferior=2575
+2026-05-04 03:36:05,531 - INFO - Split Val: Anterior=293, Inferior=345
+2026-05-04 03:36:05,532 - INFO - Split Test: Anterior=297, Inferior=350
+2026-05-04 03:36:05,535 - INFO - Split sizes for injury_pattern_MI: train=17211, val=2146, test=2155
+2026-05-04 03:36:05,931 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 03:36:05,931 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 03:36:05,931 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 03:36:05,992 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=11).
+2026-05-04 03:37:05,848 - INFO - Dynamic Correlation Filter dropping 930 highly collinear features (>0.85).
+2026-05-04 03:37:05,857 - INFO - Selected 1130 features (based on train split; pre_corr=2060, corr_drop=930).
+2026-05-04 03:37:05,947 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 03:37:05,975 - INFO - Training on 1130 features.
+2026-05-04 03:37:05,999 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 03:37:10,285 - INFO - Creating native dataset
+2026-05-04 03:39:01,293 - INFO - Creating native dataset
+2026-05-04 03:39:01,699 - INFO - Estimating with FAST
+2026-05-04 03:41:40,979 - INFO - Start boosting
+2026-05-04 03:41:40,979 - INFO - Booster allocation start
+2026-05-04 03:41:41,000 - INFO - Booster allocation end
+2026-05-04 03:41:41,033 - INFO - Deallocation boosting start
+2026-05-04 03:41:41,033 - INFO - Deallocation boosting end
+2026-05-04 03:41:41,703 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_paired_injury_pattern_MI_20260504_034141.joblib
+2026-05-04 03:41:41,703 - INFO - Predicting on Test Set...
+2026-05-04 03:41:41,889 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_paired_injury_pattern_MI_20260504_034141.metadata.json
+2026-05-04 03:41:42,057 - INFO - Binary operating point for injury_pattern_MI: calibration=isotonic_oof, threshold=0.042
+2026-05-04 03:41:42,059 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_benchmark_paired_injury_pattern_MI.csv
+2026-05-04 03:41:42,062 - INFO - Computing global metrics...
+2026-05-04 03:41:45,118 - INFO - Auditing clinical subgroups...
+2026-05-04 03:41:45,146 - WARNING - Anterior subgroup size (32) < 50. Metrics may be unreliable.
+2026-05-04 03:41:45,155 - WARNING - Inferior subgroup size (10) < 50. Metrics may be unreliable.
+2026-05-04 03:41:45,160 - INFO - Auditing confounders...
+2026-05-04 03:41:45,216 - INFO - Auditing fairness...
+2026-05-04 03:41:45,335 - INFO - Auditing device bias...
+2026-05-04 03:41:45,435 - INFO - Run Benchmark_Paired Complete. AUROC: 0.9744. Elapsed: 5.7 min
+2026-05-04 03:41:45,452 - INFO - Resume executing missing row: Run=Rigorous_AblationOnly, Target=injury_pattern_MI
+2026-05-04 03:41:45,452 - INFO - --- Starting Run: Rigorous_AblationOnly (Ablation=True, Target=injury_pattern_MI) ---
+2026-05-04 03:41:45,486 - INFO - --- Starting Validation ---
+2026-05-04 03:41:45,486 - INFO - Counts: Train=17211, Val=2146, Test=2155, Total=21512
+2026-05-04 03:41:45,486 - INFO - Checking patient overlap...
+2026-05-04 03:41:45,489 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 03:41:45,489 - INFO - Split Train: Anterior=2485, Inferior=2575
+2026-05-04 03:41:45,490 - INFO - Split Val: Anterior=293, Inferior=345
+2026-05-04 03:41:45,491 - INFO - Split Test: Anterior=297, Inferior=350
+2026-05-04 03:41:45,497 - INFO - Split sizes for injury_pattern_MI: train=17211, val=2146, test=2155
+2026-05-04 03:41:45,888 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 03:41:45,888 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 03:41:45,888 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 03:41:45,949 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 03:42:46,441 - INFO - Dynamic Correlation Filter dropping 930 highly collinear features (>0.85).
+2026-05-04 03:42:46,452 - INFO - Selected 1119 features (based on train split; pre_corr=2049, corr_drop=930).
+2026-05-04 03:42:46,546 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 03:42:46,575 - INFO - Training on 1119 features.
+2026-05-04 03:42:46,599 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 03:42:50,896 - INFO - Creating native dataset
+2026-05-04 03:44:41,804 - INFO - Creating native dataset
+2026-05-04 03:44:42,198 - INFO - Estimating with FAST
+2026-05-04 03:47:18,284 - INFO - Start boosting
+2026-05-04 03:47:18,284 - INFO - Booster allocation start
+2026-05-04 03:47:18,304 - INFO - Booster allocation end
+2026-05-04 03:47:18,336 - INFO - Deallocation boosting start
+2026-05-04 03:47:18,336 - INFO - Deallocation boosting end
+2026-05-04 03:47:18,996 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_ablationonly_injury_pattern_MI_20260504_034718.joblib
+2026-05-04 03:47:18,996 - INFO - Predicting on Test Set...
+2026-05-04 03:47:19,181 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_ablationonly_injury_pattern_MI_20260504_034718.metadata.json
+2026-05-04 03:47:19,348 - INFO - Binary operating point for injury_pattern_MI: calibration=isotonic_oof, threshold=0.098
+2026-05-04 03:47:19,350 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_ablationonly_injury_pattern_MI.csv
+2026-05-04 03:47:19,353 - INFO - Computing global metrics...
+2026-05-04 03:47:22,393 - INFO - Auditing clinical subgroups...
+2026-05-04 03:47:22,419 - WARNING - Anterior subgroup size (32) < 50. Metrics may be unreliable.
+2026-05-04 03:47:22,427 - WARNING - Inferior subgroup size (10) < 50. Metrics may be unreliable.
+2026-05-04 03:47:22,435 - INFO - Auditing confounders...
+2026-05-04 03:47:22,488 - INFO - Auditing fairness...
+2026-05-04 03:47:22,617 - INFO - Auditing device bias...
+2026-05-04 03:47:22,718 - INFO - Run Rigorous_AblationOnly Complete. AUROC: 0.9743. Elapsed: 5.6 min
+2026-05-04 03:47:22,734 - INFO - Resume executing missing row: Run=Rigorous_Full, Target=injury_pattern_MI
+2026-05-04 03:47:22,734 - INFO - --- Starting Run: Rigorous_Full (Ablation=True, Target=injury_pattern_MI) ---
+2026-05-04 03:47:22,767 - INFO - --- Starting Validation ---
+2026-05-04 03:47:22,768 - INFO - Counts: Train=17211, Val=2146, Test=2155, Total=21512
+2026-05-04 03:47:22,768 - INFO - Checking patient overlap...
+2026-05-04 03:47:22,771 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 03:47:22,772 - INFO - Split Train: Anterior=2485, Inferior=2575
+2026-05-04 03:47:22,772 - INFO - Split Val: Anterior=293, Inferior=345
+2026-05-04 03:47:22,772 - INFO - Split Test: Anterior=297, Inferior=350
+2026-05-04 03:47:22,778 - INFO - Split sizes for injury_pattern_MI: train=17211, val=2146, test=2155
+2026-05-04 03:47:22,803 - INFO - Device harmonization: harmonizing 2066 numeric features and passing through 19 non-numeric features unchanged.
+2026-05-04 03:47:23,554 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-04 03:47:24,729 - INFO - Feature selection is using the harmonized train representation so pruning matches the device-normalized model inputs (basis=all_train_unsupervised).
+2026-05-04 03:47:25,175 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 03:47:25,175 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 03:47:25,175 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 03:47:25,217 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 03:48:25,115 - INFO - Dynamic Correlation Filter dropping 914 highly collinear features (>0.85).
+2026-05-04 03:48:25,125 - INFO - Selected 1135 features (based on train split; pre_corr=2049, corr_drop=914).
+2026-05-04 03:48:25,520 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-04 03:48:26,055 - INFO - Harmonization metadata saved to /home/nair/Downloads/ptbxl-mi/results/harmonization_rigorous_full_injury_pattern_MI.json
+2026-05-04 03:48:26,056 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 03:48:26,137 - INFO - Training on 1135 features.
+2026-05-04 03:48:26,160 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 03:48:33,089 - INFO - Creating native dataset
+2026-05-04 03:50:39,697 - INFO - Creating native dataset
+2026-05-04 03:50:40,178 - INFO - Estimating with FAST
+2026-05-04 03:53:21,463 - INFO - Start boosting
+2026-05-04 03:53:21,463 - INFO - Booster allocation start
+2026-05-04 03:53:21,484 - INFO - Booster allocation end
+2026-05-04 03:53:21,516 - INFO - Deallocation boosting start
+2026-05-04 03:53:21,516 - INFO - Deallocation boosting end
+2026-05-04 03:53:22,225 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_full_injury_pattern_MI_20260504_035321.joblib
+2026-05-04 03:53:22,225 - INFO - Predicting on Test Set...
+2026-05-04 03:53:22,403 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_full_injury_pattern_MI_20260504_035321.metadata.json
+2026-05-04 03:53:22,571 - INFO - Binary operating point for injury_pattern_MI: calibration=isotonic_oof, threshold=0.042
+2026-05-04 03:53:22,573 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_full_injury_pattern_MI.csv
+2026-05-04 03:53:22,575 - INFO - Computing global metrics...
+2026-05-04 03:53:25,630 - INFO - Auditing clinical subgroups...
+2026-05-04 03:53:25,657 - WARNING - Anterior subgroup size (32) < 50. Metrics may be unreliable.
+2026-05-04 03:53:25,664 - WARNING - Inferior subgroup size (10) < 50. Metrics may be unreliable.
+2026-05-04 03:53:25,673 - INFO - Auditing confounders...
+2026-05-04 03:53:25,726 - INFO - Auditing fairness...
+2026-05-04 03:53:25,844 - INFO - Auditing device bias...
+2026-05-04 03:53:25,944 - INFO - Run Rigorous_Full Complete. AUROC: 0.9766. Elapsed: 6.1 min
+2026-05-04 03:53:25,982 - INFO - Generating target-aware grouped splits for anterior_septal_MI (classes=[0, 1], min_class=3075, n_splits=10).
+2026-05-04 03:53:31,370 - INFO - Splitting data and applying range cleaning...
+2026-05-04 03:53:31,476 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 03:53:31,484 - INFO - anterior_septal_MI: selected first class-covered target-aware split from attempt 1/12.
+2026-05-04 03:53:31,484 - INFO - Resume executing missing row: Run=Benchmark_Canonical, Target=anterior_septal_MI
+2026-05-04 03:53:31,484 - INFO - --- Starting Run: Benchmark_Canonical (Ablation=False, Target=anterior_septal_MI) ---
+2026-05-04 03:53:31,492 - INFO - Splitting data and applying range cleaning...
+2026-05-04 03:53:31,631 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 03:53:31,637 - INFO - --- Starting Validation ---
+2026-05-04 03:53:31,637 - INFO - Counts: Train=17184, Val=2156, Test=2172, Total=21512
+2026-05-04 03:53:31,637 - INFO - Checking patient overlap...
+2026-05-04 03:53:31,639 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 03:53:31,640 - INFO - Split Train: Anterior=2463, Inferior=2617
+2026-05-04 03:53:31,640 - INFO - Split Val: Anterior=306, Inferior=326
+2026-05-04 03:53:31,641 - INFO - Split Test: Anterior=306, Inferior=327
+2026-05-04 03:53:31,644 - INFO - Split sizes for anterior_septal_MI: train=17184, val=2156, test=2172
+2026-05-04 03:53:32,031 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 03:53:32,031 - INFO - Dropping 7 constant/near-constant modelable columns.
+2026-05-04 03:53:32,031 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 03:53:32,089 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=11).
+2026-05-04 03:54:31,648 - INFO - Dynamic Correlation Filter dropping 945 highly collinear features (>0.85).
+2026-05-04 03:54:31,659 - INFO - Selected 1115 features (based on train split; pre_corr=2060, corr_drop=945).
+2026-05-04 03:54:31,747 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 03:54:31,775 - INFO - Training on 1115 features.
+2026-05-04 03:54:31,799 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 03:54:36,023 - INFO - Creating native dataset
+2026-05-04 03:57:06,078 - INFO - Creating native dataset
+2026-05-04 03:57:06,477 - INFO - Estimating with FAST
+2026-05-04 03:59:41,966 - INFO - Start boosting
+2026-05-04 03:59:41,966 - INFO - Booster allocation start
+2026-05-04 03:59:41,988 - INFO - Booster allocation end
+2026-05-04 03:59:42,020 - INFO - Deallocation boosting start
+2026-05-04 03:59:42,021 - INFO - Deallocation boosting end
+2026-05-04 03:59:42,686 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_canonical_anterior_septal_MI_20260504_035942.joblib
+2026-05-04 03:59:42,686 - INFO - Predicting on Test Set...
+2026-05-04 03:59:42,868 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_canonical_anterior_septal_MI_20260504_035942.metadata.json
+2026-05-04 03:59:43,036 - INFO - Binary operating point for anterior_septal_MI: calibration=isotonic_oof, threshold=0.264
+2026-05-04 03:59:43,038 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_benchmark_canonical_anterior_septal_MI.csv
+2026-05-04 03:59:43,041 - INFO - Computing global metrics...
+2026-05-04 03:59:46,137 - INFO - Auditing clinical subgroups...
+2026-05-04 03:59:46,174 - INFO - Auditing confounders...
+2026-05-04 03:59:46,230 - INFO - Auditing fairness...
+2026-05-04 03:59:46,348 - INFO - Auditing device bias...
+2026-05-04 03:59:46,449 - INFO - Run Benchmark_Canonical Complete. AUROC: 0.9723. Elapsed: 6.2 min
+2026-05-04 03:59:46,474 - INFO - Resume executing missing row: Run=Rigorous_CanonicalAblation, Target=anterior_septal_MI
+2026-05-04 03:59:46,474 - INFO - --- Starting Run: Rigorous_CanonicalAblation (Ablation=True, Target=anterior_septal_MI) ---
+2026-05-04 03:59:46,485 - INFO - Splitting data and applying range cleaning...
+2026-05-04 03:59:46,624 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 03:59:46,631 - INFO - --- Starting Validation ---
+2026-05-04 03:59:46,631 - INFO - Counts: Train=17184, Val=2156, Test=2172, Total=21512
+2026-05-04 03:59:46,631 - INFO - Checking patient overlap...
+2026-05-04 03:59:46,633 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 03:59:46,633 - INFO - Split Train: Anterior=2463, Inferior=2617
+2026-05-04 03:59:46,634 - INFO - Split Val: Anterior=306, Inferior=326
+2026-05-04 03:59:46,634 - INFO - Split Test: Anterior=306, Inferior=327
+2026-05-04 03:59:46,638 - INFO - Split sizes for anterior_septal_MI: train=17184, val=2156, test=2172
+2026-05-04 03:59:47,032 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 03:59:47,032 - INFO - Dropping 7 constant/near-constant modelable columns.
+2026-05-04 03:59:47,037 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 03:59:47,099 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 04:00:46,716 - INFO - Dynamic Correlation Filter dropping 945 highly collinear features (>0.85).
+2026-05-04 04:00:46,727 - INFO - Selected 1104 features (based on train split; pre_corr=2049, corr_drop=945).
+2026-05-04 04:00:46,814 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 04:00:46,842 - INFO - Training on 1104 features.
+2026-05-04 04:00:46,864 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 04:00:51,032 - INFO - Creating native dataset
+2026-05-04 04:03:18,577 - INFO - Creating native dataset
+2026-05-04 04:03:18,966 - INFO - Estimating with FAST
+2026-05-04 04:05:51,929 - INFO - Start boosting
+2026-05-04 04:05:51,929 - INFO - Booster allocation start
+2026-05-04 04:05:51,950 - INFO - Booster allocation end
+2026-05-04 04:05:51,982 - INFO - Deallocation boosting start
+2026-05-04 04:05:51,982 - INFO - Deallocation boosting end
+2026-05-04 04:05:52,619 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_canonicalablation_anterior_septal_MI_20260504_040552.joblib
+2026-05-04 04:05:52,619 - INFO - Predicting on Test Set...
+2026-05-04 04:05:52,799 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_canonicalablation_anterior_septal_MI_20260504_040552.metadata.json
+2026-05-04 04:05:52,966 - INFO - Binary operating point for anterior_septal_MI: calibration=isotonic_oof, threshold=0.226
+2026-05-04 04:05:52,969 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_canonicalablation_anterior_septal_MI.csv
+2026-05-04 04:05:52,971 - INFO - Computing global metrics...
+2026-05-04 04:05:56,088 - INFO - Auditing clinical subgroups...
+2026-05-04 04:05:56,126 - INFO - Auditing confounders...
+2026-05-04 04:05:56,184 - INFO - Auditing fairness...
+2026-05-04 04:05:56,302 - INFO - Auditing device bias...
+2026-05-04 04:05:56,404 - INFO - Run Rigorous_CanonicalAblation Complete. AUROC: 0.9721. Elapsed: 6.2 min
+2026-05-04 04:05:56,427 - INFO - Resume executing missing row: Run=Benchmark_Paired, Target=anterior_septal_MI
+2026-05-04 04:05:56,428 - INFO - --- Starting Run: Benchmark_Paired (Ablation=False, Target=anterior_septal_MI) ---
+2026-05-04 04:05:56,461 - INFO - --- Starting Validation ---
+2026-05-04 04:05:56,461 - INFO - Counts: Train=17222, Val=2152, Test=2138, Total=21512
+2026-05-04 04:05:56,461 - INFO - Checking patient overlap...
+2026-05-04 04:05:56,464 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 04:05:56,466 - INFO - Split Train: Anterior=2471, Inferior=2587
+2026-05-04 04:05:56,467 - INFO - Split Val: Anterior=301, Inferior=312
+2026-05-04 04:05:56,468 - INFO - Split Test: Anterior=303, Inferior=371
+2026-05-04 04:05:56,472 - INFO - Split sizes for anterior_septal_MI: train=17222, val=2152, test=2138
+2026-05-04 04:05:56,862 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 04:05:56,862 - INFO - Dropping 12 constant/near-constant modelable columns.
+2026-05-04 04:05:56,862 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 04:05:56,925 - INFO - Computing correlation matrix for 2045 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=11).
+2026-05-04 04:06:56,248 - INFO - Dynamic Correlation Filter dropping 951 highly collinear features (>0.85).
+2026-05-04 04:06:56,259 - INFO - Selected 1105 features (based on train split; pre_corr=2056, corr_drop=951).
+2026-05-04 04:06:56,347 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 04:06:56,374 - INFO - Training on 1105 features.
+2026-05-04 04:06:56,397 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 04:07:00,579 - INFO - Creating native dataset
+2026-05-04 04:09:26,296 - INFO - Creating native dataset
+2026-05-04 04:09:26,693 - INFO - Estimating with FAST
+2026-05-04 04:11:59,976 - INFO - Start boosting
+2026-05-04 04:11:59,976 - INFO - Booster allocation start
+2026-05-04 04:11:59,996 - INFO - Booster allocation end
+2026-05-04 04:12:00,030 - INFO - Deallocation boosting start
+2026-05-04 04:12:00,030 - INFO - Deallocation boosting end
+2026-05-04 04:12:00,675 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_paired_anterior_septal_MI_20260504_041200.joblib
+2026-05-04 04:12:00,675 - INFO - Predicting on Test Set...
+2026-05-04 04:12:00,864 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_paired_anterior_septal_MI_20260504_041200.metadata.json
+2026-05-04 04:12:01,031 - INFO - Binary operating point for anterior_septal_MI: calibration=isotonic_oof, threshold=0.200
+2026-05-04 04:12:01,033 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_benchmark_paired_anterior_septal_MI.csv
+2026-05-04 04:12:01,036 - INFO - Computing global metrics...
+2026-05-04 04:12:04,131 - INFO - Auditing clinical subgroups...
+2026-05-04 04:12:04,169 - INFO - Auditing confounders...
+2026-05-04 04:12:04,226 - INFO - Auditing fairness...
+2026-05-04 04:12:04,344 - INFO - Auditing device bias...
+2026-05-04 04:12:04,444 - INFO - Run Benchmark_Paired Complete. AUROC: 0.9573. Elapsed: 6.1 min
+2026-05-04 04:12:04,462 - INFO - Resume executing missing row: Run=Rigorous_AblationOnly, Target=anterior_septal_MI
+2026-05-04 04:12:04,463 - INFO - --- Starting Run: Rigorous_AblationOnly (Ablation=True, Target=anterior_septal_MI) ---
+2026-05-04 04:12:04,497 - INFO - --- Starting Validation ---
+2026-05-04 04:12:04,497 - INFO - Counts: Train=17222, Val=2152, Test=2138, Total=21512
+2026-05-04 04:12:04,497 - INFO - Checking patient overlap...
+2026-05-04 04:12:04,500 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 04:12:04,501 - INFO - Split Train: Anterior=2471, Inferior=2587
+2026-05-04 04:12:04,501 - INFO - Split Val: Anterior=301, Inferior=312
+2026-05-04 04:12:04,501 - INFO - Split Test: Anterior=303, Inferior=371
+2026-05-04 04:12:04,505 - INFO - Split sizes for anterior_septal_MI: train=17222, val=2152, test=2138
+2026-05-04 04:12:04,905 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 04:12:04,905 - INFO - Dropping 12 constant/near-constant modelable columns.
+2026-05-04 04:12:04,905 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 04:12:04,967 - INFO - Computing correlation matrix for 2045 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 04:13:04,363 - INFO - Dynamic Correlation Filter dropping 951 highly collinear features (>0.85).
+2026-05-04 04:13:04,374 - INFO - Selected 1094 features (based on train split; pre_corr=2045, corr_drop=951).
+2026-05-04 04:13:04,461 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 04:13:04,488 - INFO - Training on 1094 features.
+2026-05-04 04:13:04,510 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 04:13:08,672 - INFO - Creating native dataset
+2026-05-04 04:15:32,873 - INFO - Creating native dataset
+2026-05-04 04:15:33,259 - INFO - Estimating with FAST
+2026-05-04 04:18:03,091 - INFO - Start boosting
+2026-05-04 04:18:03,091 - INFO - Booster allocation start
+2026-05-04 04:18:03,111 - INFO - Booster allocation end
+2026-05-04 04:18:03,144 - INFO - Deallocation boosting start
+2026-05-04 04:18:03,144 - INFO - Deallocation boosting end
+2026-05-04 04:18:03,779 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_ablationonly_anterior_septal_MI_20260504_041803.joblib
+2026-05-04 04:18:03,780 - INFO - Predicting on Test Set...
+2026-05-04 04:18:03,958 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_ablationonly_anterior_septal_MI_20260504_041803.metadata.json
+2026-05-04 04:18:04,126 - INFO - Binary operating point for anterior_septal_MI: calibration=isotonic_oof, threshold=0.265
+2026-05-04 04:18:04,128 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_ablationonly_anterior_septal_MI.csv
+2026-05-04 04:18:04,131 - INFO - Computing global metrics...
+2026-05-04 04:18:07,232 - INFO - Auditing clinical subgroups...
+2026-05-04 04:18:07,271 - INFO - Auditing confounders...
+2026-05-04 04:18:07,328 - INFO - Auditing fairness...
+2026-05-04 04:18:07,446 - INFO - Auditing device bias...
+2026-05-04 04:18:07,547 - INFO - Run Rigorous_AblationOnly Complete. AUROC: 0.9554. Elapsed: 6.1 min
+2026-05-04 04:18:07,565 - INFO - Resume executing missing row: Run=Rigorous_Full, Target=anterior_septal_MI
+2026-05-04 04:18:07,565 - INFO - --- Starting Run: Rigorous_Full (Ablation=True, Target=anterior_septal_MI) ---
+2026-05-04 04:18:07,600 - INFO - --- Starting Validation ---
+2026-05-04 04:18:07,600 - INFO - Counts: Train=17222, Val=2152, Test=2138, Total=21512
+2026-05-04 04:18:07,600 - INFO - Checking patient overlap...
+2026-05-04 04:18:07,603 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 04:18:07,605 - INFO - Split Train: Anterior=2471, Inferior=2587
+2026-05-04 04:18:07,606 - INFO - Split Val: Anterior=301, Inferior=312
+2026-05-04 04:18:07,607 - INFO - Split Test: Anterior=303, Inferior=371
+2026-05-04 04:18:07,611 - INFO - Split sizes for anterior_septal_MI: train=17222, val=2152, test=2138
+2026-05-04 04:18:07,634 - INFO - Device harmonization: harmonizing 2066 numeric features and passing through 19 non-numeric features unchanged.
+2026-05-04 04:18:08,407 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-04 04:18:09,610 - INFO - Feature selection is using the harmonized train representation so pruning matches the device-normalized model inputs (basis=all_train_unsupervised).
+2026-05-04 04:18:10,055 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 04:18:10,056 - INFO - Dropping 12 constant/near-constant modelable columns.
+2026-05-04 04:18:10,056 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 04:18:10,094 - INFO - Computing correlation matrix for 2045 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 04:19:09,468 - INFO - Dynamic Correlation Filter dropping 926 highly collinear features (>0.85).
+2026-05-04 04:19:09,477 - INFO - Selected 1119 features (based on train split; pre_corr=2045, corr_drop=926).
+2026-05-04 04:19:09,876 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-04 04:19:10,411 - INFO - Harmonization metadata saved to /home/nair/Downloads/ptbxl-mi/results/harmonization_rigorous_full_anterior_septal_MI.json
+2026-05-04 04:19:10,411 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 04:19:10,492 - INFO - Training on 1119 features.
+2026-05-04 04:19:10,515 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 04:19:17,418 - INFO - Creating native dataset
+2026-05-04 04:22:39,680 - INFO - Creating native dataset
+2026-05-04 04:22:40,157 - INFO - Estimating with FAST
+2026-05-04 04:25:21,016 - INFO - Start boosting
+2026-05-04 04:25:21,016 - INFO - Booster allocation start
+2026-05-04 04:25:21,037 - INFO - Booster allocation end
+2026-05-04 04:25:21,070 - INFO - Deallocation boosting start
+2026-05-04 04:25:21,070 - INFO - Deallocation boosting end
+2026-05-04 04:25:21,771 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_full_anterior_septal_MI_20260504_042521.joblib
+2026-05-04 04:25:21,771 - INFO - Predicting on Test Set...
+2026-05-04 04:25:21,950 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_full_anterior_septal_MI_20260504_042521.metadata.json
+2026-05-04 04:25:22,115 - INFO - Binary operating point for anterior_septal_MI: calibration=isotonic_oof, threshold=0.195
+2026-05-04 04:25:22,117 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_full_anterior_septal_MI.csv
+2026-05-04 04:25:22,121 - INFO - Computing global metrics...
+2026-05-04 04:25:25,235 - INFO - Auditing clinical subgroups...
+2026-05-04 04:25:25,273 - INFO - Auditing confounders...
+2026-05-04 04:25:25,326 - INFO - Auditing fairness...
+2026-05-04 04:25:25,442 - INFO - Auditing device bias...
+2026-05-04 04:25:25,541 - INFO - Run Rigorous_Full Complete. AUROC: 0.9557. Elapsed: 7.3 min
+2026-05-04 04:25:25,581 - INFO - Generating target-aware grouped splits for inferior_MI (classes=[0, 1], min_class=3270, n_splits=10).
+2026-05-04 04:25:30,954 - INFO - Splitting data and applying range cleaning...
+2026-05-04 04:25:31,060 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 04:25:31,069 - INFO - inferior_MI: selected first class-covered target-aware split from attempt 1/12.
+2026-05-04 04:25:31,069 - INFO - Resume executing missing row: Run=Benchmark_Canonical, Target=inferior_MI
+2026-05-04 04:25:31,069 - INFO - --- Starting Run: Benchmark_Canonical (Ablation=False, Target=inferior_MI) ---
+2026-05-04 04:25:31,077 - INFO - Splitting data and applying range cleaning...
+2026-05-04 04:25:31,217 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 04:25:31,222 - INFO - --- Starting Validation ---
+2026-05-04 04:25:31,222 - INFO - Counts: Train=17184, Val=2156, Test=2172, Total=21512
+2026-05-04 04:25:31,222 - INFO - Checking patient overlap...
+2026-05-04 04:25:31,224 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 04:25:31,224 - INFO - Split Train: Anterior=2463, Inferior=2617
+2026-05-04 04:25:31,225 - INFO - Split Val: Anterior=306, Inferior=326
+2026-05-04 04:25:31,225 - INFO - Split Test: Anterior=306, Inferior=327
+2026-05-04 04:25:31,229 - INFO - Split sizes for inferior_MI: train=17184, val=2156, test=2172
+2026-05-04 04:25:31,619 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 04:25:31,619 - INFO - Dropping 7 constant/near-constant modelable columns.
+2026-05-04 04:25:31,619 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 04:25:31,678 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=11).
+2026-05-04 04:26:31,233 - INFO - Dynamic Correlation Filter dropping 942 highly collinear features (>0.85).
+2026-05-04 04:26:31,245 - INFO - Selected 1118 features (based on train split; pre_corr=2060, corr_drop=942).
+2026-05-04 04:26:31,334 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 04:26:31,362 - INFO - Training on 1118 features.
+2026-05-04 04:26:31,383 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 04:26:35,653 - INFO - Creating native dataset
+2026-05-04 04:29:09,441 - INFO - Creating native dataset
+2026-05-04 04:29:09,841 - INFO - Estimating with FAST
+2026-05-04 04:31:46,592 - INFO - Start boosting
+2026-05-04 04:31:46,592 - INFO - Booster allocation start
+2026-05-04 04:31:46,613 - INFO - Booster allocation end
+2026-05-04 04:31:46,647 - INFO - Deallocation boosting start
+2026-05-04 04:31:46,647 - INFO - Deallocation boosting end
+2026-05-04 04:31:47,338 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_canonical_inferior_MI_20260504_043147.joblib
+2026-05-04 04:31:47,338 - INFO - Predicting on Test Set...
+2026-05-04 04:31:47,489 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_canonical_inferior_MI_20260504_043147.metadata.json
+2026-05-04 04:31:47,655 - INFO - Binary operating point for inferior_MI: calibration=isotonic_oof, threshold=0.200
+2026-05-04 04:31:47,658 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_benchmark_canonical_inferior_MI.csv
+2026-05-04 04:31:47,661 - INFO - Computing global metrics...
+2026-05-04 04:31:50,772 - INFO - Auditing clinical subgroups...
+2026-05-04 04:31:50,811 - INFO - Auditing confounders...
+2026-05-04 04:31:50,868 - INFO - Auditing fairness...
+2026-05-04 04:31:50,986 - INFO - Auditing device bias...
+2026-05-04 04:31:51,086 - INFO - Run Benchmark_Canonical Complete. AUROC: 0.9494. Elapsed: 6.3 min
+2026-05-04 04:31:51,111 - INFO - Resume executing missing row: Run=Rigorous_CanonicalAblation, Target=inferior_MI
+2026-05-04 04:31:51,111 - INFO - --- Starting Run: Rigorous_CanonicalAblation (Ablation=True, Target=inferior_MI) ---
+2026-05-04 04:31:51,122 - INFO - Splitting data and applying range cleaning...
+2026-05-04 04:31:51,261 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 04:31:51,268 - INFO - --- Starting Validation ---
+2026-05-04 04:31:51,268 - INFO - Counts: Train=17184, Val=2156, Test=2172, Total=21512
+2026-05-04 04:31:51,268 - INFO - Checking patient overlap...
+2026-05-04 04:31:51,270 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 04:31:51,271 - INFO - Split Train: Anterior=2463, Inferior=2617
+2026-05-04 04:31:51,271 - INFO - Split Val: Anterior=306, Inferior=326
+2026-05-04 04:31:51,271 - INFO - Split Test: Anterior=306, Inferior=327
+2026-05-04 04:31:51,275 - INFO - Split sizes for inferior_MI: train=17184, val=2156, test=2172
+2026-05-04 04:31:51,666 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 04:31:51,666 - INFO - Dropping 7 constant/near-constant modelable columns.
+2026-05-04 04:31:51,671 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 04:31:51,734 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 04:32:51,237 - INFO - Dynamic Correlation Filter dropping 942 highly collinear features (>0.85).
+2026-05-04 04:32:51,248 - INFO - Selected 1107 features (based on train split; pre_corr=2049, corr_drop=942).
+2026-05-04 04:32:51,337 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 04:32:51,365 - INFO - Training on 1107 features.
+2026-05-04 04:32:51,387 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 04:32:55,637 - INFO - Creating native dataset
+2026-05-04 04:35:26,581 - INFO - Creating native dataset
+2026-05-04 04:35:26,970 - INFO - Estimating with FAST
+2026-05-04 04:38:00,709 - INFO - Start boosting
+2026-05-04 04:38:00,709 - INFO - Booster allocation start
+2026-05-04 04:38:00,729 - INFO - Booster allocation end
+2026-05-04 04:38:00,762 - INFO - Deallocation boosting start
+2026-05-04 04:38:00,762 - INFO - Deallocation boosting end
+2026-05-04 04:38:01,415 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_canonicalablation_inferior_MI_20260504_043801.joblib
+2026-05-04 04:38:01,415 - INFO - Predicting on Test Set...
+2026-05-04 04:38:01,594 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_canonicalablation_inferior_MI_20260504_043801.metadata.json
+2026-05-04 04:38:01,761 - INFO - Binary operating point for inferior_MI: calibration=isotonic_oof, threshold=0.270
+2026-05-04 04:38:01,763 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_canonicalablation_inferior_MI.csv
+2026-05-04 04:38:01,767 - INFO - Computing global metrics...
+2026-05-04 04:38:04,899 - INFO - Auditing clinical subgroups...
+2026-05-04 04:38:04,940 - INFO - Auditing confounders...
+2026-05-04 04:38:04,993 - INFO - Auditing fairness...
+2026-05-04 04:38:05,110 - INFO - Auditing device bias...
+2026-05-04 04:38:05,213 - INFO - Run Rigorous_CanonicalAblation Complete. AUROC: 0.9462. Elapsed: 6.2 min
+2026-05-04 04:38:05,239 - INFO - Resume executing missing row: Run=Benchmark_Paired, Target=inferior_MI
+2026-05-04 04:38:05,239 - INFO - --- Starting Run: Benchmark_Paired (Ablation=False, Target=inferior_MI) ---
+2026-05-04 04:38:05,274 - INFO - --- Starting Validation ---
+2026-05-04 04:38:05,274 - INFO - Counts: Train=17207, Val=2168, Test=2137, Total=21512
+2026-05-04 04:38:05,274 - INFO - Checking patient overlap...
+2026-05-04 04:38:05,277 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 04:38:05,277 - INFO - Split Train: Anterior=2426, Inferior=2675
+2026-05-04 04:38:05,278 - INFO - Split Val: Anterior=329, Inferior=305
+2026-05-04 04:38:05,278 - INFO - Split Test: Anterior=320, Inferior=290
+2026-05-04 04:38:05,282 - INFO - Split sizes for inferior_MI: train=17207, val=2168, test=2137
+2026-05-04 04:38:05,680 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 04:38:05,680 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 04:38:05,680 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 04:38:05,741 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=11).
+2026-05-04 04:39:05,313 - INFO - Dynamic Correlation Filter dropping 931 highly collinear features (>0.85).
+2026-05-04 04:39:05,324 - INFO - Selected 1129 features (based on train split; pre_corr=2060, corr_drop=931).
+2026-05-04 04:39:05,415 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 04:39:05,443 - INFO - Training on 1129 features.
+2026-05-04 04:39:05,466 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 04:39:09,783 - INFO - Creating native dataset
+2026-05-04 04:41:49,457 - INFO - Creating native dataset
+2026-05-04 04:41:49,858 - INFO - Estimating with FAST
+2026-05-04 04:44:29,687 - INFO - Start boosting
+2026-05-04 04:44:29,687 - INFO - Booster allocation start
+2026-05-04 04:44:29,708 - INFO - Booster allocation end
+2026-05-04 04:44:29,741 - INFO - Deallocation boosting start
+2026-05-04 04:44:29,741 - INFO - Deallocation boosting end
+2026-05-04 04:44:30,407 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_paired_inferior_MI_20260504_044430.joblib
+2026-05-04 04:44:30,407 - INFO - Predicting on Test Set...
+2026-05-04 04:44:30,590 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_paired_inferior_MI_20260504_044430.metadata.json
+2026-05-04 04:44:30,757 - INFO - Binary operating point for inferior_MI: calibration=isotonic_oof, threshold=0.143
+2026-05-04 04:44:30,760 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_benchmark_paired_inferior_MI.csv
+2026-05-04 04:44:30,763 - INFO - Computing global metrics...
+2026-05-04 04:44:33,870 - INFO - Auditing clinical subgroups...
+2026-05-04 04:44:33,910 - INFO - Auditing confounders...
+2026-05-04 04:44:33,961 - INFO - Auditing fairness...
+2026-05-04 04:44:34,079 - INFO - Auditing device bias...
+2026-05-04 04:44:34,180 - INFO - Run Benchmark_Paired Complete. AUROC: 0.9620. Elapsed: 6.5 min
+2026-05-04 04:44:34,199 - INFO - Resume executing missing row: Run=Rigorous_AblationOnly, Target=inferior_MI
+2026-05-04 04:44:34,199 - INFO - --- Starting Run: Rigorous_AblationOnly (Ablation=True, Target=inferior_MI) ---
+2026-05-04 04:44:34,233 - INFO - --- Starting Validation ---
+2026-05-04 04:44:34,233 - INFO - Counts: Train=17207, Val=2168, Test=2137, Total=21512
+2026-05-04 04:44:34,233 - INFO - Checking patient overlap...
+2026-05-04 04:44:34,236 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 04:44:34,237 - INFO - Split Train: Anterior=2426, Inferior=2675
+2026-05-04 04:44:34,238 - INFO - Split Val: Anterior=329, Inferior=305
+2026-05-04 04:44:34,239 - INFO - Split Test: Anterior=320, Inferior=290
+2026-05-04 04:44:34,244 - INFO - Split sizes for inferior_MI: train=17207, val=2168, test=2137
+2026-05-04 04:44:34,642 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 04:44:34,642 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 04:44:34,642 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 04:44:34,704 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 04:45:34,351 - INFO - Dynamic Correlation Filter dropping 931 highly collinear features (>0.85).
+2026-05-04 04:45:34,361 - INFO - Selected 1118 features (based on train split; pre_corr=2049, corr_drop=931).
+2026-05-04 04:45:34,450 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 04:45:34,478 - INFO - Training on 1118 features.
+2026-05-04 04:45:34,501 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 04:45:38,789 - INFO - Creating native dataset
+2026-05-04 04:48:16,379 - INFO - Creating native dataset
+2026-05-04 04:48:16,770 - INFO - Estimating with FAST
+2026-05-04 04:50:53,861 - INFO - Start boosting
+2026-05-04 04:50:53,861 - INFO - Booster allocation start
+2026-05-04 04:50:53,881 - INFO - Booster allocation end
+2026-05-04 04:50:53,914 - INFO - Deallocation boosting start
+2026-05-04 04:50:53,914 - INFO - Deallocation boosting end
+2026-05-04 04:50:54,572 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_ablationonly_inferior_MI_20260504_045054.joblib
+2026-05-04 04:50:54,573 - INFO - Predicting on Test Set...
+2026-05-04 04:50:54,755 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_ablationonly_inferior_MI_20260504_045054.metadata.json
+2026-05-04 04:50:54,924 - INFO - Binary operating point for inferior_MI: calibration=isotonic_oof, threshold=0.235
+2026-05-04 04:50:54,926 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_ablationonly_inferior_MI.csv
+2026-05-04 04:50:54,931 - INFO - Computing global metrics...
+2026-05-04 04:50:58,028 - INFO - Auditing clinical subgroups...
+2026-05-04 04:50:58,067 - INFO - Auditing confounders...
+2026-05-04 04:50:58,122 - INFO - Auditing fairness...
+2026-05-04 04:50:58,237 - INFO - Auditing device bias...
+2026-05-04 04:50:58,338 - INFO - Run Rigorous_AblationOnly Complete. AUROC: 0.9599. Elapsed: 6.4 min
+2026-05-04 04:50:58,358 - INFO - Resume executing missing row: Run=Rigorous_Full, Target=inferior_MI
+2026-05-04 04:50:58,358 - INFO - --- Starting Run: Rigorous_Full (Ablation=True, Target=inferior_MI) ---
+2026-05-04 04:50:58,392 - INFO - --- Starting Validation ---
+2026-05-04 04:50:58,392 - INFO - Counts: Train=17207, Val=2168, Test=2137, Total=21512
+2026-05-04 04:50:58,392 - INFO - Checking patient overlap...
+2026-05-04 04:50:58,395 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 04:50:58,396 - INFO - Split Train: Anterior=2426, Inferior=2675
+2026-05-04 04:50:58,396 - INFO - Split Val: Anterior=329, Inferior=305
+2026-05-04 04:50:58,397 - INFO - Split Test: Anterior=320, Inferior=290
+2026-05-04 04:50:58,401 - INFO - Split sizes for inferior_MI: train=17207, val=2168, test=2137
+2026-05-04 04:50:58,427 - INFO - Device harmonization: harmonizing 2066 numeric features and passing through 19 non-numeric features unchanged.
+2026-05-04 04:50:59,181 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-04 04:51:00,394 - INFO - Feature selection is using the harmonized train representation so pruning matches the device-normalized model inputs (basis=all_train_unsupervised).
+2026-05-04 04:51:00,844 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 04:51:00,844 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 04:51:00,844 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 04:51:00,883 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 04:52:00,478 - INFO - Dynamic Correlation Filter dropping 925 highly collinear features (>0.85).
+2026-05-04 04:52:00,490 - INFO - Selected 1124 features (based on train split; pre_corr=2049, corr_drop=925).
+2026-05-04 04:52:00,884 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-04 04:52:01,422 - INFO - Harmonization metadata saved to /home/nair/Downloads/ptbxl-mi/results/harmonization_rigorous_full_inferior_MI.json
+2026-05-04 04:52:01,423 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 04:52:01,502 - INFO - Training on 1124 features.
+2026-05-04 04:52:01,526 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 04:52:08,469 - INFO - Creating native dataset
+2026-05-04 04:55:43,507 - INFO - Creating native dataset
+2026-05-04 04:55:43,984 - INFO - Estimating with FAST
+2026-05-04 04:58:23,424 - INFO - Start boosting
+2026-05-04 04:58:23,424 - INFO - Booster allocation start
+2026-05-04 04:58:23,444 - INFO - Booster allocation end
+2026-05-04 04:58:23,477 - INFO - Deallocation boosting start
+2026-05-04 04:58:23,478 - INFO - Deallocation boosting end
+2026-05-04 04:58:24,173 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_full_inferior_MI_20260504_045823.joblib
+2026-05-04 04:58:24,173 - INFO - Predicting on Test Set...
+2026-05-04 04:58:24,351 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_full_inferior_MI_20260504_045823.metadata.json
+2026-05-04 04:58:24,520 - INFO - Binary operating point for inferior_MI: calibration=isotonic_oof, threshold=0.228
+2026-05-04 04:58:24,523 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_full_inferior_MI.csv
+2026-05-04 04:58:24,527 - INFO - Computing global metrics...
+2026-05-04 04:58:27,645 - INFO - Auditing clinical subgroups...
+2026-05-04 04:58:27,684 - INFO - Auditing confounders...
+2026-05-04 04:58:27,736 - INFO - Auditing fairness...
+2026-05-04 04:58:27,854 - INFO - Auditing device bias...
+2026-05-04 04:58:27,954 - INFO - Run Rigorous_Full Complete. AUROC: 0.9560. Elapsed: 7.5 min
+2026-05-04 04:58:27,996 - INFO - Generating target-aware grouped splits for lateral_MI (classes=[0, 1], min_class=1187, n_splits=10).
+2026-05-04 04:58:33,339 - INFO - Splitting data and applying range cleaning...
+2026-05-04 04:58:33,444 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 04:58:33,450 - INFO - lateral_MI: selected first class-covered target-aware split from attempt 1/12.
+2026-05-04 04:58:33,450 - INFO - Resume executing missing row: Run=Benchmark_Canonical, Target=lateral_MI
+2026-05-04 04:58:33,450 - INFO - --- Starting Run: Benchmark_Canonical (Ablation=False, Target=lateral_MI) ---
+2026-05-04 04:58:33,461 - INFO - Splitting data and applying range cleaning...
+2026-05-04 04:58:33,602 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 04:58:33,607 - INFO - --- Starting Validation ---
+2026-05-04 04:58:33,607 - INFO - Counts: Train=17184, Val=2156, Test=2172, Total=21512
+2026-05-04 04:58:33,607 - INFO - Checking patient overlap...
+2026-05-04 04:58:33,610 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 04:58:33,610 - INFO - Split Train: Anterior=2463, Inferior=2617
+2026-05-04 04:58:33,611 - INFO - Split Val: Anterior=306, Inferior=326
+2026-05-04 04:58:33,611 - INFO - Split Test: Anterior=306, Inferior=327
+2026-05-04 04:58:33,615 - INFO - Split sizes for lateral_MI: train=17184, val=2156, test=2172
+2026-05-04 04:58:34,005 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 04:58:34,005 - INFO - Dropping 7 constant/near-constant modelable columns.
+2026-05-04 04:58:34,005 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 04:58:34,066 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=11).
+2026-05-04 04:59:33,541 - INFO - Dynamic Correlation Filter dropping 944 highly collinear features (>0.85).
+2026-05-04 04:59:33,552 - INFO - Selected 1116 features (based on train split; pre_corr=2060, corr_drop=944).
+2026-05-04 04:59:33,642 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 04:59:33,670 - INFO - Training on 1116 features.
+2026-05-04 04:59:33,692 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 04:59:37,968 - INFO - Creating native dataset
+2026-05-04 05:01:45,992 - INFO - Creating native dataset
+2026-05-04 05:01:46,391 - INFO - Estimating with FAST
+2026-05-04 05:04:22,095 - INFO - Start boosting
+2026-05-04 05:04:22,095 - INFO - Booster allocation start
+2026-05-04 05:04:22,116 - INFO - Booster allocation end
+2026-05-04 05:04:22,148 - INFO - Deallocation boosting start
+2026-05-04 05:04:22,148 - INFO - Deallocation boosting end
+2026-05-04 05:04:22,807 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_canonical_lateral_MI_20260504_050422.joblib
+2026-05-04 05:04:22,807 - INFO - Predicting on Test Set...
+2026-05-04 05:04:22,993 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_canonical_lateral_MI_20260504_050422.metadata.json
+2026-05-04 05:04:23,160 - INFO - Binary operating point for lateral_MI: calibration=isotonic_oof, threshold=0.099
+2026-05-04 05:04:23,162 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_benchmark_canonical_lateral_MI.csv
+2026-05-04 05:04:23,165 - INFO - Computing global metrics...
+2026-05-04 05:04:26,269 - INFO - Auditing clinical subgroups...
+2026-05-04 05:04:26,309 - INFO - Auditing confounders...
+2026-05-04 05:04:26,362 - INFO - Auditing fairness...
+2026-05-04 05:04:26,481 - INFO - Auditing device bias...
+2026-05-04 05:04:26,583 - INFO - Run Benchmark_Canonical Complete. AUROC: 0.9174. Elapsed: 5.9 min
+2026-05-04 05:04:26,608 - INFO - Resume executing missing row: Run=Rigorous_CanonicalAblation, Target=lateral_MI
+2026-05-04 05:04:26,608 - INFO - --- Starting Run: Rigorous_CanonicalAblation (Ablation=True, Target=lateral_MI) ---
+2026-05-04 05:04:26,619 - INFO - Splitting data and applying range cleaning...
+2026-05-04 05:04:26,760 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 05:04:26,764 - INFO - --- Starting Validation ---
+2026-05-04 05:04:26,765 - INFO - Counts: Train=17184, Val=2156, Test=2172, Total=21512
+2026-05-04 05:04:26,765 - INFO - Checking patient overlap...
+2026-05-04 05:04:26,766 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 05:04:26,767 - INFO - Split Train: Anterior=2463, Inferior=2617
+2026-05-04 05:04:26,767 - INFO - Split Val: Anterior=306, Inferior=326
+2026-05-04 05:04:26,767 - INFO - Split Test: Anterior=306, Inferior=327
+2026-05-04 05:04:26,771 - INFO - Split sizes for lateral_MI: train=17184, val=2156, test=2172
+2026-05-04 05:04:27,161 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 05:04:27,161 - INFO - Dropping 7 constant/near-constant modelable columns.
+2026-05-04 05:04:27,161 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 05:04:27,224 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 05:05:26,778 - INFO - Dynamic Correlation Filter dropping 944 highly collinear features (>0.85).
+2026-05-04 05:05:26,787 - INFO - Selected 1105 features (based on train split; pre_corr=2049, corr_drop=944).
+2026-05-04 05:05:26,875 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 05:05:26,903 - INFO - Training on 1105 features.
+2026-05-04 05:05:26,924 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 05:05:31,139 - INFO - Creating native dataset
+2026-05-04 05:07:36,162 - INFO - Creating native dataset
+2026-05-04 05:07:36,550 - INFO - Estimating with FAST
+2026-05-04 05:10:09,526 - INFO - Start boosting
+2026-05-04 05:10:09,526 - INFO - Booster allocation start
+2026-05-04 05:10:09,547 - INFO - Booster allocation end
+2026-05-04 05:10:09,579 - INFO - Deallocation boosting start
+2026-05-04 05:10:09,579 - INFO - Deallocation boosting end
+2026-05-04 05:10:10,226 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_canonicalablation_lateral_MI_20260504_051009.joblib
+2026-05-04 05:10:10,226 - INFO - Predicting on Test Set...
+2026-05-04 05:10:10,406 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_canonicalablation_lateral_MI_20260504_051009.metadata.json
+2026-05-04 05:10:10,574 - INFO - Binary operating point for lateral_MI: calibration=isotonic_oof, threshold=0.079
+2026-05-04 05:10:10,576 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_canonicalablation_lateral_MI.csv
+2026-05-04 05:10:10,579 - INFO - Computing global metrics...
+2026-05-04 05:10:13,701 - INFO - Auditing clinical subgroups...
+2026-05-04 05:10:13,741 - INFO - Auditing confounders...
+2026-05-04 05:10:13,797 - INFO - Auditing fairness...
+2026-05-04 05:10:13,915 - INFO - Auditing device bias...
+2026-05-04 05:10:14,019 - INFO - Run Rigorous_CanonicalAblation Complete. AUROC: 0.9176. Elapsed: 5.8 min
+2026-05-04 05:10:14,045 - INFO - Resume executing missing row: Run=Benchmark_Paired, Target=lateral_MI
+2026-05-04 05:10:14,045 - INFO - --- Starting Run: Benchmark_Paired (Ablation=False, Target=lateral_MI) ---
+2026-05-04 05:10:14,079 - INFO - --- Starting Validation ---
+2026-05-04 05:10:14,079 - INFO - Counts: Train=17231, Val=2155, Test=2126, Total=21512
+2026-05-04 05:10:14,079 - INFO - Checking patient overlap...
+2026-05-04 05:10:14,082 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 05:10:14,083 - INFO - Split Train: Anterior=2459, Inferior=2616
+2026-05-04 05:10:14,085 - INFO - Split Val: Anterior=317, Inferior=327
+2026-05-04 05:10:14,086 - INFO - Split Test: Anterior=299, Inferior=327
+2026-05-04 05:10:14,090 - INFO - Split sizes for lateral_MI: train=17231, val=2155, test=2126
+2026-05-04 05:10:14,488 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 05:10:14,488 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 05:10:14,488 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 05:10:14,548 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=11).
+2026-05-04 05:11:14,071 - INFO - Dynamic Correlation Filter dropping 939 highly collinear features (>0.85).
+2026-05-04 05:11:14,083 - INFO - Selected 1121 features (based on train split; pre_corr=2060, corr_drop=939).
+2026-05-04 05:11:14,171 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 05:11:14,199 - INFO - Training on 1121 features.
+2026-05-04 05:11:14,223 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 05:11:18,464 - INFO - Creating native dataset
+2026-05-04 05:13:28,014 - INFO - Creating native dataset
+2026-05-04 05:13:28,418 - INFO - Estimating with FAST
+2026-05-04 05:16:05,405 - INFO - Start boosting
+2026-05-04 05:16:05,405 - INFO - Booster allocation start
+2026-05-04 05:16:05,426 - INFO - Booster allocation end
+2026-05-04 05:16:05,459 - INFO - Deallocation boosting start
+2026-05-04 05:16:05,459 - INFO - Deallocation boosting end
+2026-05-04 05:16:06,123 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_paired_lateral_MI_20260504_051605.joblib
+2026-05-04 05:16:06,123 - INFO - Predicting on Test Set...
+2026-05-04 05:16:06,306 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_paired_lateral_MI_20260504_051605.metadata.json
+2026-05-04 05:16:06,473 - INFO - Binary operating point for lateral_MI: calibration=isotonic_oof, threshold=0.056
+2026-05-04 05:16:06,476 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_benchmark_paired_lateral_MI.csv
+2026-05-04 05:16:06,478 - INFO - Computing global metrics...
+2026-05-04 05:16:09,589 - INFO - Auditing clinical subgroups...
+2026-05-04 05:16:09,628 - INFO - Auditing confounders...
+2026-05-04 05:16:09,682 - INFO - Auditing fairness...
+2026-05-04 05:16:09,799 - INFO - Auditing device bias...
+2026-05-04 05:16:09,899 - INFO - Run Benchmark_Paired Complete. AUROC: 0.9527. Elapsed: 5.9 min
+2026-05-04 05:16:09,919 - INFO - Resume executing missing row: Run=Rigorous_AblationOnly, Target=lateral_MI
+2026-05-04 05:16:09,919 - INFO - --- Starting Run: Rigorous_AblationOnly (Ablation=True, Target=lateral_MI) ---
+2026-05-04 05:16:09,954 - INFO - --- Starting Validation ---
+2026-05-04 05:16:09,954 - INFO - Counts: Train=17231, Val=2155, Test=2126, Total=21512
+2026-05-04 05:16:09,954 - INFO - Checking patient overlap...
+2026-05-04 05:16:09,957 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 05:16:09,957 - INFO - Split Train: Anterior=2459, Inferior=2616
+2026-05-04 05:16:09,958 - INFO - Split Val: Anterior=317, Inferior=327
+2026-05-04 05:16:09,958 - INFO - Split Test: Anterior=299, Inferior=327
+2026-05-04 05:16:09,962 - INFO - Split sizes for lateral_MI: train=17231, val=2155, test=2126
+2026-05-04 05:16:10,351 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 05:16:10,351 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 05:16:10,351 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 05:16:10,409 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 05:17:09,943 - INFO - Dynamic Correlation Filter dropping 939 highly collinear features (>0.85).
+2026-05-04 05:17:09,955 - INFO - Selected 1110 features (based on train split; pre_corr=2049, corr_drop=939).
+2026-05-04 05:17:10,043 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 05:17:10,071 - INFO - Training on 1110 features.
+2026-05-04 05:17:10,094 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 05:17:14,303 - INFO - Creating native dataset
+2026-05-04 05:19:21,065 - INFO - Creating native dataset
+2026-05-04 05:19:21,457 - INFO - Estimating with FAST
+2026-05-04 05:21:55,310 - INFO - Start boosting
+2026-05-04 05:21:55,310 - INFO - Booster allocation start
+2026-05-04 05:21:55,331 - INFO - Booster allocation end
+2026-05-04 05:21:55,363 - INFO - Deallocation boosting start
+2026-05-04 05:21:55,364 - INFO - Deallocation boosting end
+2026-05-04 05:21:56,019 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_ablationonly_lateral_MI_20260504_052155.joblib
+2026-05-04 05:21:56,019 - INFO - Predicting on Test Set...
+2026-05-04 05:21:56,199 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_ablationonly_lateral_MI_20260504_052155.metadata.json
+2026-05-04 05:21:56,368 - INFO - Binary operating point for lateral_MI: calibration=isotonic_oof, threshold=0.043
+2026-05-04 05:21:56,371 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_ablationonly_lateral_MI.csv
+2026-05-04 05:21:56,374 - INFO - Computing global metrics...
+2026-05-04 05:21:59,480 - INFO - Auditing clinical subgroups...
+2026-05-04 05:21:59,519 - INFO - Auditing confounders...
+2026-05-04 05:21:59,574 - INFO - Auditing fairness...
+2026-05-04 05:21:59,694 - INFO - Auditing device bias...
+2026-05-04 05:21:59,795 - INFO - Run Rigorous_AblationOnly Complete. AUROC: 0.9497. Elapsed: 5.8 min
+2026-05-04 05:21:59,814 - INFO - Resume executing missing row: Run=Rigorous_Full, Target=lateral_MI
+2026-05-04 05:21:59,814 - INFO - --- Starting Run: Rigorous_Full (Ablation=True, Target=lateral_MI) ---
+2026-05-04 05:21:59,848 - INFO - --- Starting Validation ---
+2026-05-04 05:21:59,848 - INFO - Counts: Train=17231, Val=2155, Test=2126, Total=21512
+2026-05-04 05:21:59,848 - INFO - Checking patient overlap...
+2026-05-04 05:21:59,851 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 05:21:59,852 - INFO - Split Train: Anterior=2459, Inferior=2616
+2026-05-04 05:21:59,852 - INFO - Split Val: Anterior=317, Inferior=327
+2026-05-04 05:21:59,852 - INFO - Split Test: Anterior=299, Inferior=327
+2026-05-04 05:21:59,857 - INFO - Split sizes for lateral_MI: train=17231, val=2155, test=2126
+2026-05-04 05:21:59,882 - INFO - Device harmonization: harmonizing 2066 numeric features and passing through 19 non-numeric features unchanged.
+2026-05-04 05:22:00,675 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-04 05:22:01,894 - INFO - Feature selection is using the harmonized train representation so pruning matches the device-normalized model inputs (basis=all_train_unsupervised).
+2026-05-04 05:22:02,342 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 05:22:02,342 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 05:22:02,342 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 05:22:02,381 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 05:23:01,997 - INFO - Dynamic Correlation Filter dropping 919 highly collinear features (>0.85).
+2026-05-04 05:23:02,009 - INFO - Selected 1130 features (based on train split; pre_corr=2049, corr_drop=919).
+2026-05-04 05:23:02,413 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-04 05:23:02,952 - INFO - Harmonization metadata saved to /home/nair/Downloads/ptbxl-mi/results/harmonization_rigorous_full_lateral_MI.json
+2026-05-04 05:23:02,953 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 05:23:03,033 - INFO - Training on 1130 features.
+2026-05-04 05:23:03,057 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 05:23:09,955 - INFO - Creating native dataset
+2026-05-04 05:25:48,523 - INFO - Creating native dataset
+2026-05-04 05:25:49,004 - INFO - Estimating with FAST
+2026-05-04 05:28:29,466 - INFO - Start boosting
+2026-05-04 05:28:29,466 - INFO - Booster allocation start
+2026-05-04 05:28:29,487 - INFO - Booster allocation end
+2026-05-04 05:28:29,519 - INFO - Deallocation boosting start
+2026-05-04 05:28:29,519 - INFO - Deallocation boosting end
+2026-05-04 05:28:30,228 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_full_lateral_MI_20260504_052829.joblib
+2026-05-04 05:28:30,228 - INFO - Predicting on Test Set...
+2026-05-04 05:28:30,407 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_full_lateral_MI_20260504_052829.metadata.json
+2026-05-04 05:28:30,575 - INFO - Binary operating point for lateral_MI: calibration=isotonic_oof, threshold=0.089
+2026-05-04 05:28:30,578 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_full_lateral_MI.csv
+2026-05-04 05:28:30,581 - INFO - Computing global metrics...
+2026-05-04 05:28:33,688 - INFO - Auditing clinical subgroups...
+2026-05-04 05:28:33,727 - INFO - Auditing confounders...
+2026-05-04 05:28:33,779 - INFO - Auditing fairness...
+2026-05-04 05:28:33,900 - INFO - Auditing device bias...
+2026-05-04 05:28:34,001 - INFO - Run Rigorous_Full Complete. AUROC: 0.9462. Elapsed: 6.6 min
+2026-05-04 05:28:34,044 - INFO - Generating target-aware grouped splits for posterior_inferoposterior_MI (classes=[0, 1], min_class=101, n_splits=10).
+2026-05-04 05:28:39,382 - INFO - Splitting data and applying range cleaning...
+2026-05-04 05:28:39,486 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 05:28:39,494 - INFO - posterior_inferoposterior_MI: selected first class-covered target-aware split from attempt 1/12.
+2026-05-04 05:28:39,494 - INFO - Resume executing missing row: Run=Benchmark_Canonical, Target=posterior_inferoposterior_MI
+2026-05-04 05:28:39,494 - INFO - --- Starting Run: Benchmark_Canonical (Ablation=False, Target=posterior_inferoposterior_MI) ---
+2026-05-04 05:28:39,503 - INFO - Splitting data and applying range cleaning...
+2026-05-04 05:28:39,643 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 05:28:39,650 - INFO - --- Starting Validation ---
+2026-05-04 05:28:39,650 - INFO - Counts: Train=17184, Val=2156, Test=2172, Total=21512
+2026-05-04 05:28:39,650 - INFO - Checking patient overlap...
+2026-05-04 05:28:39,653 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 05:28:39,653 - INFO - Split Train: Anterior=2463, Inferior=2617
+2026-05-04 05:28:39,653 - INFO - Split Val: Anterior=306, Inferior=326
+2026-05-04 05:28:39,654 - INFO - Split Test: Anterior=306, Inferior=327
+2026-05-04 05:28:39,658 - INFO - Split sizes for posterior_inferoposterior_MI: train=17184, val=2156, test=2172
+2026-05-04 05:28:40,047 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 05:28:40,047 - INFO - Dropping 7 constant/near-constant modelable columns.
+2026-05-04 05:28:40,047 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 05:28:40,109 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=11).
+2026-05-04 05:29:39,676 - INFO - Dynamic Correlation Filter dropping 936 highly collinear features (>0.85).
+2026-05-04 05:29:39,686 - INFO - Selected 1124 features (based on train split; pre_corr=2060, corr_drop=936).
+2026-05-04 05:29:39,775 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 05:29:39,803 - INFO - Training on 1124 features.
+2026-05-04 05:29:39,827 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 05:29:44,112 - INFO - Creating native dataset
+2026-05-04 05:31:28,351 - INFO - Creating native dataset
+2026-05-04 05:31:28,753 - INFO - Estimating with FAST
+2026-05-04 05:34:06,104 - INFO - Start boosting
+2026-05-04 05:34:06,104 - INFO - Booster allocation start
+2026-05-04 05:34:06,125 - INFO - Booster allocation end
+2026-05-04 05:34:06,157 - INFO - Deallocation boosting start
+2026-05-04 05:34:06,157 - INFO - Deallocation boosting end
+2026-05-04 05:34:06,820 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_canonical_posterior_inferoposterior_MI_20260504_053406.joblib
+2026-05-04 05:34:06,820 - INFO - Predicting on Test Set...
+2026-05-04 05:34:07,005 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_canonical_posterior_inferoposterior_MI_20260504_053406.metadata.json
+2026-05-04 05:34:07,252 - INFO - Binary operating point for posterior_inferoposterior_MI: calibration=platt_oof, threshold=0.021
+2026-05-04 05:34:07,255 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_benchmark_canonical_posterior_inferoposterior_MI.csv
+2026-05-04 05:34:07,257 - INFO - Computing global metrics...
+2026-05-04 05:34:10,445 - INFO - Auditing clinical subgroups...
+2026-05-04 05:34:10,472 - WARNING - Anterior subgroup size (3) < 50. Metrics may be unreliable.
+2026-05-04 05:34:10,479 - WARNING - Inferior subgroup size (9) < 50. Metrics may be unreliable.
+2026-05-04 05:34:10,485 - INFO - Auditing confounders...
+2026-05-04 05:34:10,536 - INFO - Auditing fairness...
+2026-05-04 05:34:10,657 - INFO - Auditing device bias...
+2026-05-04 05:34:10,756 - INFO - Run Benchmark_Canonical Complete. AUROC: 0.8209. Elapsed: 5.5 min
+2026-05-04 05:34:10,782 - INFO - Resume executing missing row: Run=Rigorous_CanonicalAblation, Target=posterior_inferoposterior_MI
+2026-05-04 05:34:10,782 - INFO - --- Starting Run: Rigorous_CanonicalAblation (Ablation=True, Target=posterior_inferoposterior_MI) ---
+2026-05-04 05:34:10,791 - INFO - Splitting data and applying range cleaning...
+2026-05-04 05:34:10,931 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 05:34:10,936 - INFO - --- Starting Validation ---
+2026-05-04 05:34:10,936 - INFO - Counts: Train=17184, Val=2156, Test=2172, Total=21512
+2026-05-04 05:34:10,936 - INFO - Checking patient overlap...
+2026-05-04 05:34:10,938 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 05:34:10,939 - INFO - Split Train: Anterior=2463, Inferior=2617
+2026-05-04 05:34:10,939 - INFO - Split Val: Anterior=306, Inferior=326
+2026-05-04 05:34:10,939 - INFO - Split Test: Anterior=306, Inferior=327
+2026-05-04 05:34:10,945 - INFO - Split sizes for posterior_inferoposterior_MI: train=17184, val=2156, test=2172
+2026-05-04 05:34:11,343 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 05:34:11,343 - INFO - Dropping 7 constant/near-constant modelable columns.
+2026-05-04 05:34:11,343 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 05:34:11,404 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 05:35:10,952 - INFO - Dynamic Correlation Filter dropping 936 highly collinear features (>0.85).
+2026-05-04 05:35:10,964 - INFO - Selected 1113 features (based on train split; pre_corr=2049, corr_drop=936).
+2026-05-04 05:35:11,052 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 05:35:11,080 - INFO - Training on 1113 features.
+2026-05-04 05:35:11,101 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 05:35:15,374 - INFO - Creating native dataset
+2026-05-04 05:36:55,112 - INFO - Creating native dataset
+2026-05-04 05:36:55,504 - INFO - Estimating with FAST
+2026-05-04 05:39:29,240 - INFO - Start boosting
+2026-05-04 05:39:29,240 - INFO - Booster allocation start
+2026-05-04 05:39:29,261 - INFO - Booster allocation end
+2026-05-04 05:39:29,293 - INFO - Deallocation boosting start
+2026-05-04 05:39:29,293 - INFO - Deallocation boosting end
+2026-05-04 05:39:29,947 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_canonicalablation_posterior_inferoposterior_MI_20260504_053929.joblib
+2026-05-04 05:39:29,947 - INFO - Predicting on Test Set...
+2026-05-04 05:39:30,129 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_canonicalablation_posterior_inferoposterior_MI_20260504_053929.metadata.json
+2026-05-04 05:39:30,353 - INFO - Binary operating point for posterior_inferoposterior_MI: calibration=platt_oof, threshold=0.007
+2026-05-04 05:39:30,393 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_canonicalablation_posterior_inferoposterior_MI.csv
+2026-05-04 05:39:30,396 - INFO - Computing global metrics...
+2026-05-04 05:39:33,579 - INFO - Auditing clinical subgroups...
+2026-05-04 05:39:33,605 - WARNING - Anterior subgroup size (3) < 50. Metrics may be unreliable.
+2026-05-04 05:39:33,612 - WARNING - Inferior subgroup size (9) < 50. Metrics may be unreliable.
+2026-05-04 05:39:33,618 - INFO - Auditing confounders...
+2026-05-04 05:39:33,671 - INFO - Auditing fairness...
+2026-05-04 05:39:33,790 - INFO - Auditing device bias...
+2026-05-04 05:39:33,890 - INFO - Run Rigorous_CanonicalAblation Complete. AUROC: 0.8013. Elapsed: 5.4 min
+2026-05-04 05:39:33,917 - INFO - Resume executing missing row: Run=Benchmark_Paired, Target=posterior_inferoposterior_MI
+2026-05-04 05:39:33,917 - INFO - --- Starting Run: Benchmark_Paired (Ablation=False, Target=posterior_inferoposterior_MI) ---
+2026-05-04 05:39:33,950 - INFO - --- Starting Validation ---
+2026-05-04 05:39:33,950 - INFO - Counts: Train=17227, Val=2154, Test=2131, Total=21512
+2026-05-04 05:39:33,950 - INFO - Checking patient overlap...
+2026-05-04 05:39:33,953 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 05:39:33,954 - INFO - Split Train: Anterior=2443, Inferior=2561
+2026-05-04 05:39:33,954 - INFO - Split Val: Anterior=316, Inferior=354
+2026-05-04 05:39:33,955 - INFO - Split Test: Anterior=316, Inferior=355
+2026-05-04 05:39:33,959 - INFO - Split sizes for posterior_inferoposterior_MI: train=17227, val=2154, test=2131
+2026-05-04 05:39:34,350 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 05:39:34,350 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 05:39:34,350 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 05:39:34,412 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=11).
+2026-05-04 05:40:34,022 - INFO - Dynamic Correlation Filter dropping 928 highly collinear features (>0.85).
+2026-05-04 05:40:34,034 - INFO - Selected 1132 features (based on train split; pre_corr=2060, corr_drop=928).
+2026-05-04 05:40:34,123 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 05:40:34,152 - INFO - Training on 1132 features.
+2026-05-04 05:40:34,175 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 05:40:38,490 - INFO - Creating native dataset
+2026-05-04 05:42:20,865 - INFO - Creating native dataset
+2026-05-04 05:42:21,330 - INFO - Estimating with FAST
+2026-05-04 05:45:01,718 - INFO - Start boosting
+2026-05-04 05:45:01,718 - INFO - Booster allocation start
+2026-05-04 05:45:01,739 - INFO - Booster allocation end
+2026-05-04 05:45:01,771 - INFO - Deallocation boosting start
+2026-05-04 05:45:01,772 - INFO - Deallocation boosting end
+2026-05-04 05:45:02,447 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_paired_posterior_inferoposterior_MI_20260504_054502.joblib
+2026-05-04 05:45:02,447 - INFO - Predicting on Test Set...
+2026-05-04 05:45:02,640 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_paired_posterior_inferoposterior_MI_20260504_054502.metadata.json
+2026-05-04 05:45:02,846 - INFO - Binary operating point for posterior_inferoposterior_MI: calibration=platt_oof, threshold=0.015
+2026-05-04 05:45:02,848 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_benchmark_paired_posterior_inferoposterior_MI.csv
+2026-05-04 05:45:02,851 - INFO - Computing global metrics...
+2026-05-04 05:45:06,047 - INFO - Auditing clinical subgroups...
+2026-05-04 05:45:06,072 - WARNING - Anterior subgroup size (2) < 50. Metrics may be unreliable.
+2026-05-04 05:45:06,080 - WARNING - Inferior subgroup size (11) < 50. Metrics may be unreliable.
+2026-05-04 05:45:06,085 - INFO - Auditing confounders...
+2026-05-04 05:45:06,137 - INFO - Auditing fairness...
+2026-05-04 05:45:06,254 - INFO - Auditing device bias...
+2026-05-04 05:45:06,352 - INFO - Run Benchmark_Paired Complete. AUROC: 0.9658. Elapsed: 5.5 min
+2026-05-04 05:45:06,371 - INFO - Resume executing missing row: Run=Rigorous_AblationOnly, Target=posterior_inferoposterior_MI
+2026-05-04 05:45:06,371 - INFO - --- Starting Run: Rigorous_AblationOnly (Ablation=True, Target=posterior_inferoposterior_MI) ---
+2026-05-04 05:45:06,405 - INFO - --- Starting Validation ---
+2026-05-04 05:45:06,405 - INFO - Counts: Train=17227, Val=2154, Test=2131, Total=21512
+2026-05-04 05:45:06,405 - INFO - Checking patient overlap...
+2026-05-04 05:45:06,409 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 05:45:06,411 - INFO - Split Train: Anterior=2443, Inferior=2561
+2026-05-04 05:45:06,412 - INFO - Split Val: Anterior=316, Inferior=354
+2026-05-04 05:45:06,412 - INFO - Split Test: Anterior=316, Inferior=355
+2026-05-04 05:45:06,416 - INFO - Split sizes for posterior_inferoposterior_MI: train=17227, val=2154, test=2131
+2026-05-04 05:45:06,797 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 05:45:06,797 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 05:45:06,797 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 05:45:06,860 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 05:46:06,466 - INFO - Dynamic Correlation Filter dropping 928 highly collinear features (>0.85).
+2026-05-04 05:46:06,478 - INFO - Selected 1121 features (based on train split; pre_corr=2049, corr_drop=928).
+2026-05-04 05:46:06,566 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 05:46:06,594 - INFO - Training on 1121 features.
+2026-05-04 05:46:06,618 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 05:46:10,912 - INFO - Creating native dataset
+2026-05-04 05:47:50,321 - INFO - Creating native dataset
+2026-05-04 05:47:50,717 - INFO - Estimating with FAST
+2026-05-04 05:50:27,274 - INFO - Start boosting
+2026-05-04 05:50:27,274 - INFO - Booster allocation start
+2026-05-04 05:50:27,295 - INFO - Booster allocation end
+2026-05-04 05:50:27,327 - INFO - Deallocation boosting start
+2026-05-04 05:50:27,328 - INFO - Deallocation boosting end
+2026-05-04 05:50:27,991 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_ablationonly_posterior_inferoposterior_MI_20260504_055027.joblib
+2026-05-04 05:50:27,991 - INFO - Predicting on Test Set...
+2026-05-04 05:50:28,173 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_ablationonly_posterior_inferoposterior_MI_20260504_055027.metadata.json
+2026-05-04 05:50:28,386 - INFO - Binary operating point for posterior_inferoposterior_MI: calibration=platt_oof, threshold=0.014
+2026-05-04 05:50:28,430 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_ablationonly_posterior_inferoposterior_MI.csv
+2026-05-04 05:50:28,432 - INFO - Computing global metrics...
+2026-05-04 05:50:31,590 - INFO - Auditing clinical subgroups...
+2026-05-04 05:50:31,615 - WARNING - Anterior subgroup size (2) < 50. Metrics may be unreliable.
+2026-05-04 05:50:31,622 - WARNING - Inferior subgroup size (11) < 50. Metrics may be unreliable.
+2026-05-04 05:50:31,627 - INFO - Auditing confounders...
+2026-05-04 05:50:31,680 - INFO - Auditing fairness...
+2026-05-04 05:50:31,796 - INFO - Auditing device bias...
+2026-05-04 05:50:31,895 - INFO - Run Rigorous_AblationOnly Complete. AUROC: 0.9588. Elapsed: 5.4 min
+2026-05-04 05:50:31,915 - INFO - Resume executing missing row: Run=Rigorous_Full, Target=posterior_inferoposterior_MI
+2026-05-04 05:50:31,915 - INFO - --- Starting Run: Rigorous_Full (Ablation=True, Target=posterior_inferoposterior_MI) ---
+2026-05-04 05:50:31,948 - INFO - --- Starting Validation ---
+2026-05-04 05:50:31,948 - INFO - Counts: Train=17227, Val=2154, Test=2131, Total=21512
+2026-05-04 05:50:31,948 - INFO - Checking patient overlap...
+2026-05-04 05:50:31,952 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 05:50:31,952 - INFO - Split Train: Anterior=2443, Inferior=2561
+2026-05-04 05:50:31,953 - INFO - Split Val: Anterior=316, Inferior=354
+2026-05-04 05:50:31,953 - INFO - Split Test: Anterior=316, Inferior=355
+2026-05-04 05:50:31,959 - INFO - Split sizes for posterior_inferoposterior_MI: train=17227, val=2154, test=2131
+2026-05-04 05:50:31,983 - INFO - Device harmonization: harmonizing 2066 numeric features and passing through 19 non-numeric features unchanged.
+2026-05-04 05:50:32,764 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-04 05:50:34,000 - INFO - Feature selection is using the harmonized train representation so pruning matches the device-normalized model inputs (basis=all_train_unsupervised).
+2026-05-04 05:50:34,441 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 05:50:34,441 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 05:50:34,441 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 05:50:34,478 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 05:51:34,146 - INFO - Dynamic Correlation Filter dropping 918 highly collinear features (>0.85).
+2026-05-04 05:51:34,159 - INFO - Selected 1131 features (based on train split; pre_corr=2049, corr_drop=918).
+2026-05-04 05:51:34,574 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-04 05:51:35,125 - INFO - Harmonization metadata saved to /home/nair/Downloads/ptbxl-mi/results/harmonization_rigorous_full_posterior_inferoposterior_MI.json
+2026-05-04 05:51:35,125 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 05:51:35,215 - INFO - Training on 1131 features.
+2026-05-04 05:51:35,239 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-04 05:51:42,134 - INFO - Creating native dataset
+2026-05-04 05:53:32,946 - INFO - Creating native dataset
+2026-05-04 05:53:33,425 - INFO - Estimating with FAST
+2026-05-04 05:56:13,670 - INFO - Start boosting
+2026-05-04 05:56:13,670 - INFO - Booster allocation start
+2026-05-04 05:56:13,692 - INFO - Booster allocation end
+2026-05-04 05:56:13,724 - INFO - Deallocation boosting start
+2026-05-04 05:56:13,724 - INFO - Deallocation boosting end
+2026-05-04 05:56:14,436 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_full_posterior_inferoposterior_MI_20260504_055614.joblib
+2026-05-04 05:56:14,436 - INFO - Predicting on Test Set...
+2026-05-04 05:56:14,614 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_full_posterior_inferoposterior_MI_20260504_055614.metadata.json
+2026-05-04 05:56:14,820 - INFO - Binary operating point for posterior_inferoposterior_MI: calibration=platt_oof, threshold=0.009
+2026-05-04 05:56:14,822 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_full_posterior_inferoposterior_MI.csv
+2026-05-04 05:56:14,826 - INFO - Computing global metrics...
+2026-05-04 05:56:17,995 - INFO - Auditing clinical subgroups...
+2026-05-04 05:56:18,020 - WARNING - Anterior subgroup size (2) < 50. Metrics may be unreliable.
+2026-05-04 05:56:18,028 - WARNING - Inferior subgroup size (11) < 50. Metrics may be unreliable.
+2026-05-04 05:56:18,034 - INFO - Auditing confounders...
+2026-05-04 05:56:18,085 - INFO - Auditing fairness...
+2026-05-04 05:56:18,202 - INFO - Auditing device bias...
+2026-05-04 05:56:18,300 - INFO - Run Rigorous_Full Complete. AUROC: 0.9540. Elapsed: 5.8 min
+2026-05-04 05:56:18,342 - INFO - Generating target-aware grouped splits for target_benchmark_multi (classes=[0, 1, 2, 3, 4, 5, 6], min_class=311, n_splits=10).
+2026-05-04 05:56:23,728 - INFO - Splitting data and applying range cleaning...
+2026-05-04 05:56:23,835 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 05:56:23,843 - INFO - target_benchmark_multi: selected first class-covered target-aware split from attempt 1/12.
+2026-05-04 05:56:23,843 - INFO - Resume executing missing row: Run=Benchmark_Canonical, Target=target_benchmark_multi
+2026-05-04 05:56:23,843 - INFO - --- Starting Run: Benchmark_Canonical (Ablation=False, Target=target_benchmark_multi) ---
+2026-05-04 05:56:23,852 - INFO - Splitting data and applying range cleaning...
+2026-05-04 05:56:23,994 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 05:56:23,998 - INFO - --- Starting Validation ---
+2026-05-04 05:56:23,999 - INFO - Counts: Train=17184, Val=2156, Test=2172, Total=21512
+2026-05-04 05:56:23,999 - INFO - Checking patient overlap...
+2026-05-04 05:56:24,001 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 05:56:24,001 - INFO - Split Train: Anterior=2463, Inferior=2617
+2026-05-04 05:56:24,002 - INFO - Split Val: Anterior=306, Inferior=326
+2026-05-04 05:56:24,002 - INFO - Split Test: Anterior=306, Inferior=327
+2026-05-04 05:56:24,006 - INFO - Split sizes for target_benchmark_multi: train=17184, val=2156, test=2172
+2026-05-04 05:56:24,395 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 05:56:24,395 - INFO - Dropping 7 constant/near-constant modelable columns.
+2026-05-04 05:56:24,395 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 05:56:24,453 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=11).
+2026-05-04 05:58:06,239 - INFO - Dynamic Correlation Filter dropping 952 highly collinear features (>0.85).
+2026-05-04 05:58:06,250 - INFO - Selected 1108 features (based on train split; pre_corr=2060, corr_drop=952).
+2026-05-04 05:58:06,339 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 05:58:06,368 - INFO - Training on 1108 features.
+2026-05-04 05:58:06,368 - INFO - EBM regularization: interactions=0 for multiclass so global explanations remain complete.
+2026-05-04 05:58:10,605 - INFO - Creating native dataset
+2026-05-04 06:07:22,288 - INFO - Start boosting
+2026-05-04 06:07:22,288 - INFO - Booster allocation start
+2026-05-04 06:07:22,309 - INFO - Booster allocation end
+2026-05-04 06:07:22,455 - INFO - Deallocation boosting start
+2026-05-04 06:07:22,455 - INFO - Deallocation boosting end
+2026-05-04 06:07:22,789 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_canonical_target_benchmark_multi_20260504_060722.joblib
+2026-05-04 06:07:22,789 - INFO - Predicting on Test Set...
+2026-05-04 06:07:22,988 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_canonical_target_benchmark_multi_20260504_060722.metadata.json
+2026-05-04 06:07:23,007 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_benchmark_canonical_target_benchmark_multi.csv
+2026-05-04 06:07:23,008 - INFO - Computing global metrics...
+2026-05-04 06:07:38,430 - INFO - Auditing clinical subgroups...
+2026-05-04 06:07:38,430 - INFO - Skipping threshold-based clinical subgroup audit for multiclass target target_benchmark_multi.
+2026-05-04 06:07:38,454 - INFO - Auditing confounders...
+2026-05-04 06:07:38,454 - INFO - Skipping threshold-based confounder audit for multiclass target target_benchmark_multi.
+2026-05-04 06:07:38,454 - INFO - Auditing fairness...
+2026-05-04 06:07:38,597 - INFO - Auditing device bias...
+2026-05-04 06:07:38,763 - INFO - Run Benchmark_Canonical Complete. AUROC: 0.9137. Elapsed: 11.2 min
+2026-05-04 06:07:38,789 - INFO - Resume executing missing row: Run=Rigorous_CanonicalAblation, Target=target_benchmark_multi
+2026-05-04 06:07:38,789 - INFO - --- Starting Run: Rigorous_CanonicalAblation (Ablation=True, Target=target_benchmark_multi) ---
+2026-05-04 06:07:38,798 - INFO - Splitting data and applying range cleaning...
+2026-05-04 06:07:38,936 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-04 06:07:38,941 - INFO - --- Starting Validation ---
+2026-05-04 06:07:38,942 - INFO - Counts: Train=17184, Val=2156, Test=2172, Total=21512
+2026-05-04 06:07:38,942 - INFO - Checking patient overlap...
+2026-05-04 06:07:38,944 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 06:07:38,944 - INFO - Split Train: Anterior=2463, Inferior=2617
+2026-05-04 06:07:38,945 - INFO - Split Val: Anterior=306, Inferior=326
+2026-05-04 06:07:38,945 - INFO - Split Test: Anterior=306, Inferior=327
+2026-05-04 06:07:38,949 - INFO - Split sizes for target_benchmark_multi: train=17184, val=2156, test=2172
+2026-05-04 06:07:39,344 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 06:07:39,344 - INFO - Dropping 7 constant/near-constant modelable columns.
+2026-05-04 06:07:39,344 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 06:07:39,406 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 06:09:21,185 - INFO - Dynamic Correlation Filter dropping 952 highly collinear features (>0.85).
+2026-05-04 06:09:21,198 - INFO - Selected 1097 features (based on train split; pre_corr=2049, corr_drop=952).
+2026-05-04 06:09:21,284 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 06:09:21,312 - INFO - Training on 1097 features.
+2026-05-04 06:09:21,313 - INFO - EBM regularization: interactions=0 for multiclass so global explanations remain complete.
+2026-05-04 06:09:25,497 - INFO - Creating native dataset
+2026-05-04 06:18:30,184 - INFO - Start boosting
+2026-05-04 06:18:30,185 - INFO - Booster allocation start
+2026-05-04 06:18:30,207 - INFO - Booster allocation end
+2026-05-04 06:18:30,352 - INFO - Deallocation boosting start
+2026-05-04 06:18:30,352 - INFO - Deallocation boosting end
+2026-05-04 06:18:30,646 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_canonicalablation_target_benchmark_multi_20260504_061830.joblib
+2026-05-04 06:18:30,647 - INFO - Predicting on Test Set...
+2026-05-04 06:18:30,876 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_canonicalablation_target_benchmark_multi_20260504_061830.metadata.json
+2026-05-04 06:18:30,927 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_canonicalablation_target_benchmark_multi.csv
+2026-05-04 06:18:30,928 - INFO - Computing global metrics...
+2026-05-04 06:18:46,351 - INFO - Auditing clinical subgroups...
+2026-05-04 06:18:46,351 - INFO - Skipping threshold-based clinical subgroup audit for multiclass target target_benchmark_multi.
+2026-05-04 06:18:46,373 - INFO - Auditing confounders...
+2026-05-04 06:18:46,373 - INFO - Skipping threshold-based confounder audit for multiclass target target_benchmark_multi.
+2026-05-04 06:18:46,373 - INFO - Auditing fairness...
+2026-05-04 06:18:46,517 - INFO - Auditing device bias...
+2026-05-04 06:18:46,681 - INFO - Run Rigorous_CanonicalAblation Complete. AUROC: 0.9116. Elapsed: 11.1 min
+2026-05-04 06:18:46,708 - INFO - Resume executing missing row: Run=Benchmark_Paired, Target=target_benchmark_multi
+2026-05-04 06:18:46,708 - INFO - --- Starting Run: Benchmark_Paired (Ablation=False, Target=target_benchmark_multi) ---
+2026-05-04 06:18:46,742 - INFO - --- Starting Validation ---
+2026-05-04 06:18:46,742 - INFO - Counts: Train=17238, Val=2152, Test=2122, Total=21512
+2026-05-04 06:18:46,742 - INFO - Checking patient overlap...
+2026-05-04 06:18:46,746 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 06:18:46,746 - INFO - Split Train: Anterior=2472, Inferior=2608
+2026-05-04 06:18:46,747 - INFO - Split Val: Anterior=300, Inferior=320
+2026-05-04 06:18:46,748 - INFO - Split Test: Anterior=303, Inferior=342
+2026-05-04 06:18:46,753 - INFO - Split sizes for target_benchmark_multi: train=17238, val=2152, test=2122
+2026-05-04 06:18:47,146 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 06:18:47,146 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 06:18:47,146 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 06:18:47,204 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=11).
+2026-05-04 06:20:28,934 - INFO - Dynamic Correlation Filter dropping 954 highly collinear features (>0.85).
+2026-05-04 06:20:28,947 - INFO - Selected 1106 features (based on train split; pre_corr=2060, corr_drop=954).
+2026-05-04 06:20:29,035 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 06:20:29,064 - INFO - Training on 1106 features.
+2026-05-04 06:20:29,064 - INFO - EBM regularization: interactions=0 for multiclass so global explanations remain complete.
+2026-05-04 06:20:33,266 - INFO - Creating native dataset
+2026-05-04 06:29:53,674 - INFO - Start boosting
+2026-05-04 06:29:53,674 - INFO - Booster allocation start
+2026-05-04 06:29:53,697 - INFO - Booster allocation end
+2026-05-04 06:29:53,845 - INFO - Deallocation boosting start
+2026-05-04 06:29:53,845 - INFO - Deallocation boosting end
+2026-05-04 06:29:54,173 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_paired_target_benchmark_multi_20260504_062953.joblib
+2026-05-04 06:29:54,173 - INFO - Predicting on Test Set...
+2026-05-04 06:29:54,371 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_benchmark_paired_target_benchmark_multi_20260504_062953.metadata.json
+2026-05-04 06:29:54,390 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_benchmark_paired_target_benchmark_multi.csv
+2026-05-04 06:29:54,390 - INFO - Computing global metrics...
+2026-05-04 06:30:09,792 - INFO - Auditing clinical subgroups...
+2026-05-04 06:30:09,792 - INFO - Skipping threshold-based clinical subgroup audit for multiclass target target_benchmark_multi.
+2026-05-04 06:30:09,813 - INFO - Auditing confounders...
+2026-05-04 06:30:09,813 - INFO - Skipping threshold-based confounder audit for multiclass target target_benchmark_multi.
+2026-05-04 06:30:09,813 - INFO - Auditing fairness...
+2026-05-04 06:30:09,953 - INFO - Auditing device bias...
+2026-05-04 06:30:10,129 - INFO - Run Benchmark_Paired Complete. AUROC: 0.9275. Elapsed: 11.4 min
+2026-05-04 06:30:10,149 - INFO - Resume executing missing row: Run=Rigorous_AblationOnly, Target=target_benchmark_multi
+2026-05-04 06:30:10,150 - INFO - --- Starting Run: Rigorous_AblationOnly (Ablation=True, Target=target_benchmark_multi) ---
+2026-05-04 06:30:10,184 - INFO - --- Starting Validation ---
+2026-05-04 06:30:10,185 - INFO - Counts: Train=17238, Val=2152, Test=2122, Total=21512
+2026-05-04 06:30:10,185 - INFO - Checking patient overlap...
+2026-05-04 06:30:10,188 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 06:30:10,189 - INFO - Split Train: Anterior=2472, Inferior=2608
+2026-05-04 06:30:10,190 - INFO - Split Val: Anterior=300, Inferior=320
+2026-05-04 06:30:10,190 - INFO - Split Test: Anterior=303, Inferior=342
+2026-05-04 06:30:10,196 - INFO - Split sizes for target_benchmark_multi: train=17238, val=2152, test=2122
+2026-05-04 06:30:10,591 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 06:30:10,591 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 06:30:10,591 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 06:30:10,652 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 06:31:52,342 - INFO - Dynamic Correlation Filter dropping 954 highly collinear features (>0.85).
+2026-05-04 06:31:52,356 - INFO - Selected 1095 features (based on train split; pre_corr=2049, corr_drop=954).
+2026-05-04 06:31:52,441 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 06:31:52,470 - INFO - Training on 1095 features.
+2026-05-04 06:31:52,470 - INFO - EBM regularization: interactions=0 for multiclass so global explanations remain complete.
+2026-05-04 06:31:56,675 - INFO - Creating native dataset
+2026-05-04 06:41:06,047 - INFO - Start boosting
+2026-05-04 06:41:06,047 - INFO - Booster allocation start
+2026-05-04 06:41:06,069 - INFO - Booster allocation end
+2026-05-04 06:41:06,217 - INFO - Deallocation boosting start
+2026-05-04 06:41:06,217 - INFO - Deallocation boosting end
+2026-05-04 06:41:06,515 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_ablationonly_target_benchmark_multi_20260504_064106.joblib
+2026-05-04 06:41:06,515 - INFO - Predicting on Test Set...
+2026-05-04 06:41:06,739 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_ablationonly_target_benchmark_multi_20260504_064106.metadata.json
+2026-05-04 06:41:06,789 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_ablationonly_target_benchmark_multi.csv
+2026-05-04 06:41:06,790 - INFO - Computing global metrics...
+2026-05-04 06:41:22,127 - INFO - Auditing clinical subgroups...
+2026-05-04 06:41:22,127 - INFO - Skipping threshold-based clinical subgroup audit for multiclass target target_benchmark_multi.
+2026-05-04 06:41:22,148 - INFO - Auditing confounders...
+2026-05-04 06:41:22,148 - INFO - Skipping threshold-based confounder audit for multiclass target target_benchmark_multi.
+2026-05-04 06:41:22,148 - INFO - Auditing fairness...
+2026-05-04 06:41:22,290 - INFO - Auditing device bias...
+2026-05-04 06:41:22,463 - INFO - Run Rigorous_AblationOnly Complete. AUROC: 0.9273. Elapsed: 11.2 min
+2026-05-04 06:41:22,483 - INFO - Resume executing missing row: Run=Rigorous_Full, Target=target_benchmark_multi
+2026-05-04 06:41:22,483 - INFO - --- Starting Run: Rigorous_Full (Ablation=True, Target=target_benchmark_multi) ---
+2026-05-04 06:41:22,517 - INFO - --- Starting Validation ---
+2026-05-04 06:41:22,517 - INFO - Counts: Train=17238, Val=2152, Test=2122, Total=21512
+2026-05-04 06:41:22,517 - INFO - Checking patient overlap...
+2026-05-04 06:41:22,521 - INFO - SUCCESS: No patient overlap detected.
+2026-05-04 06:41:22,521 - INFO - Split Train: Anterior=2472, Inferior=2608
+2026-05-04 06:41:22,522 - INFO - Split Val: Anterior=300, Inferior=320
+2026-05-04 06:41:22,522 - INFO - Split Test: Anterior=303, Inferior=342
+2026-05-04 06:41:22,528 - INFO - Split sizes for target_benchmark_multi: train=17238, val=2152, test=2122
+2026-05-04 06:41:22,553 - INFO - Device harmonization: harmonizing 2066 numeric features and passing through 19 non-numeric features unchanged.
+2026-05-04 06:41:23,343 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-04 06:41:24,571 - INFO - Feature selection is using the harmonized train representation so pruning matches the device-normalized model inputs (basis=all_train_unsupervised).
+2026-05-04 06:41:25,015 - INFO - Garbage Collector: Removing 10 columns with >95% nulls.
+2026-05-04 06:41:25,015 - INFO - Dropping 8 constant/near-constant modelable columns.
+2026-05-04 06:41:25,015 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-04 06:41:25,057 - INFO - Computing correlation matrix for 2049 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-04 06:43:06,617 - INFO - Dynamic Correlation Filter dropping 938 highly collinear features (>0.85).
+2026-05-04 06:43:06,626 - INFO - Selected 1111 features (based on train split; pre_corr=2049, corr_drop=938).
+2026-05-04 06:43:07,026 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-04 06:43:07,567 - INFO - Harmonization metadata saved to /home/nair/Downloads/ptbxl-mi/results/harmonization_rigorous_full_target_benchmark_multi.json
+2026-05-04 06:43:07,568 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-04 06:43:07,656 - INFO - Training on 1111 features.
+2026-05-04 06:43:07,657 - INFO - EBM regularization: interactions=0 for multiclass so global explanations remain complete.
+2026-05-04 06:43:14,074 - INFO - Creating native dataset
+2026-05-04 06:54:55,727 - INFO - Start boosting
+2026-05-04 06:54:55,727 - INFO - Booster allocation start
+2026-05-04 06:54:55,750 - INFO - Booster allocation end
+2026-05-04 06:54:55,895 - INFO - Deallocation boosting start
+2026-05-04 06:54:55,895 - INFO - Deallocation boosting end
+2026-05-04 06:54:56,230 - INFO - Model saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_full_target_benchmark_multi_20260504_065455.joblib
+2026-05-04 06:54:56,230 - INFO - Predicting on Test Set...
+2026-05-04 06:54:56,454 - INFO - Model metadata saved to /home/nair/Downloads/ptbxl-mi/models/ebm_rigorous_full_target_benchmark_multi_20260504_065455.metadata.json
+2026-05-04 06:54:56,505 - INFO - Predictions saved to /home/nair/Downloads/ptbxl-mi/results/predictions_rigorous_full_target_benchmark_multi.csv
+2026-05-04 06:54:56,506 - INFO - Computing global metrics...
+2026-05-04 06:55:11,904 - INFO - Auditing clinical subgroups...
+2026-05-04 06:55:11,904 - INFO - Skipping threshold-based clinical subgroup audit for multiclass target target_benchmark_multi.
+2026-05-04 06:55:11,924 - INFO - Auditing confounders...
+2026-05-04 06:55:11,925 - INFO - Skipping threshold-based confounder audit for multiclass target target_benchmark_multi.
+2026-05-04 06:55:11,925 - INFO - Auditing fairness...
+2026-05-04 06:55:12,068 - INFO - Auditing device bias...
+2026-05-04 06:55:12,244 - INFO - Run Rigorous_Full Complete. AUROC: 0.9192. Elapsed: 13.8 min
+2026-05-04 06:55:12,310 - INFO - Results saved to /home/nair/Downloads/ptbxl-mi/results/final_foundation_metrics.csv
+2026-05-04 06:55:12,311 - INFO - Total pipeline elapsed: 279.1 min
+2026-05-04 06:55:12,311 - INFO - 
+=== MASTER PIPELINE SUMMARY ===

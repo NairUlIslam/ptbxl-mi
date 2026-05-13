@@ -1,0 +1,8 @@
+Target,Final_PostExclusion_N,Positive_N,Negative_N,Prevalence,Canonical_Split_Strategy,Canonical_Train_N,Canonical_Val_N,Canonical_Test_N,Grouped_Split_Strategy,Grouped_Train_N,Grouped_Val_N,Grouped_Test_N
+target_MI,21512,5467,16045,0.2541372257344738,canonical_ptbxl,17184,2156,2172,target_aware_grouped,17176,2158,2178
+anatomic_MI,21512,5286,16226,0.24572331721829677,canonical_ptbxl,17184,2156,2172,target_aware_grouped,17223,2143,2146
+injury_pattern_MI,21512,323,21189,0.015014875418371142,canonical_ptbxl,17184,2156,2172,target_aware_grouped,17211,2146,2155
+anterior_septal_MI,21512,3075,18437,0.14294347341018968,canonical_ptbxl,17184,2156,2172,target_aware_grouped,17222,2152,2138
+inferior_MI,21512,3270,18242,0.15200818148010412,canonical_ptbxl,17184,2156,2172,target_aware_grouped,17207,2168,2137
+lateral_MI,21512,1187,20325,0.0551785050204537,canonical_ptbxl,17184,2156,2172,target_aware_grouped,17231,2155,2126
+posterior_inferoposterior_MI,21512,101,21411,0.004695053923391595,canonical_ptbxl,17184,2156,2172,target_aware_grouped,17227,2154,2131

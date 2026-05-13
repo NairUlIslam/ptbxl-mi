@@ -1,0 +1,101 @@
+2026-05-05 06:07:54,922 - INFO - Fairness logger initialized at /home/nair/Downloads/ptbxl-mi/logs/run_fairness_20260505_060754.log
+2026-05-05 06:07:54,922 - INFO - Initializing Fairness Analysis...
+2026-05-05 06:07:54,922 - INFO - Loading PTB-XL database and features...
+2026-05-05 06:07:54,930 - INFO - Loaded base database: 21799 rows
+2026-05-05 06:07:55,355 - INFO - Normalizing 748 Uni-G feature columns with suffix '_unig'.
+2026-05-05 06:07:55,373 - INFO - Normalizing 531 ECG-Deli feature columns with suffix '_deli'.
+2026-05-05 06:07:55,381 - INFO - Performing Left Joins...
+2026-05-05 06:07:55,451 - INFO - Merged DataFrame shape: (21799, 2090)
+2026-05-05 06:07:55,487 - INFO - Engineering target columns from scp_codes and infarction-stage fields...
+2026-05-05 06:07:55,736 - INFO - Creating broad MI, territory, injury-pattern, and stage-derived targets...
+2026-05-05 06:07:59,192 - INFO - Creating non-target rhythm/comorbidity flags...
+2026-05-05 06:07:59,835 - INFO - Excluding 287 paced ECGs from fairness analysis cohort.
+2026-05-05 06:07:59,892 - INFO - Generating target-aware grouped splits for target_MI (classes=[0, 1], min_class=5467, n_splits=10).
+2026-05-05 06:08:05,228 - INFO - Splitting data and applying range cleaning...
+2026-05-05 06:08:05,344 - INFO - Age missingness after cleaning: train=0, val=0, test=0
+2026-05-05 06:08:05,351 - INFO - target_MI: selected first class-covered target-aware split from attempt 1/12.
+2026-05-05 06:08:05,351 - INFO - --- Starting Validation ---
+2026-05-05 06:08:05,351 - INFO - Counts: Train=17176, Val=2158, Test=2178, Total=21512
+2026-05-05 06:08:05,351 - INFO - Checking patient overlap...
+2026-05-05 06:08:05,353 - INFO - SUCCESS: No patient overlap detected.
+2026-05-05 06:08:05,353 - INFO - Split Train: Anterior=2457, Inferior=2641
+2026-05-05 06:08:05,354 - INFO - Split Val: Anterior=327, Inferior=301
+2026-05-05 06:08:05,354 - INFO - Split Test: Anterior=291, Inferior=328
+2026-05-05 06:08:05,365 - INFO - Device harmonization: harmonizing 816 numeric features and passing through 15 non-numeric features unchanged.
+2026-05-05 06:08:05,664 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-05 06:08:06,106 - INFO - Selecting 12SL features on the harmonized train representation (basis=all_train_unsupervised).
+2026-05-05 06:08:06,283 - INFO - Garbage Collector: Removing 4 columns with >95% nulls.
+2026-05-05 06:08:06,283 - INFO - Dropping 2 constant/near-constant modelable columns.
+2026-05-05 06:08:06,283 - INFO - Excluding 6 high-cardinality categorical columns (>128 unique non-null values).
+2026-05-05 06:08:06,345 - INFO - Computing correlation matrix for 782 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-05 06:08:15,530 - INFO - Dynamic Correlation Filter dropping 360 highly collinear features (>0.85).
+2026-05-05 06:08:15,535 - INFO - Selected 422 rigorous 12SL features independently from 831 family-specific candidates.
+2026-05-05 06:08:15,552 - INFO - Device harmonization: harmonizing 742 numeric features and passing through 6 non-numeric features unchanged.
+2026-05-05 06:08:15,808 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-05 06:08:16,170 - INFO - Selecting Uni-G features on the harmonized train representation (basis=all_train_unsupervised).
+2026-05-05 06:08:16,332 - INFO - Garbage Collector: Removing 6 columns with >95% nulls.
+2026-05-05 06:08:16,332 - INFO - Dropping 4 constant/near-constant modelable columns.
+2026-05-05 06:08:16,388 - INFO - Computing correlation matrix for 738 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-05 06:08:24,322 - INFO - Dynamic Correlation Filter dropping 220 highly collinear features (>0.85).
+2026-05-05 06:08:24,325 - INFO - Selected 518 rigorous Uni-G features independently from 748 family-specific candidates.
+2026-05-05 06:08:24,530 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-05 06:08:24,833 - INFO - Selecting ECG-Deli features on the harmonized train representation (basis=all_train_unsupervised).
+2026-05-05 06:08:24,949 - INFO - Dropping 2 constant/near-constant modelable columns.
+2026-05-05 06:08:25,007 - INFO - Computing correlation matrix for 529 physiologic numeric features (sampled_rows=8000, strategy=sorted_head_ecg_id, metadata=0).
+2026-05-05 06:08:29,076 - INFO - Dynamic Correlation Filter dropping 240 highly collinear features (>0.85).
+2026-05-05 06:08:29,080 - INFO - Selected 289 rigorous ECG-Deli features independently from 531 family-specific candidates.
+2026-05-05 06:08:29,084 - INFO - --- Analyzing Feature Set: 12SL (422 features, target=target_MI, split=target_aware_grouped) ---
+2026-05-05 06:08:29,461 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-05 06:08:29,822 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-05 06:08:30,001 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-05 06:08:30,040 - INFO - Training on 422 features.
+2026-05-05 06:08:30,048 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-05 06:08:30,052 - INFO - EBM lib loading.
+2026-05-05 06:08:30,052 - INFO - Finding library for Linux, x86_64, bitsize=64, debug=False
+2026-05-05 06:08:30,052 - INFO - Loading EBM library /home/nair/anaconda3/envs/ecg_research/lib/python3.10/site-packages/interpret/utils/../root/bld/lib/libebm_linux_x64.so
+2026-05-05 06:08:32,407 - INFO - Creating native dataset
+2026-05-05 06:09:48,026 - INFO - Creating native dataset
+2026-05-05 06:09:48,206 - INFO - Estimating with FAST
+2026-05-05 06:10:13,521 - INFO - Start boosting
+2026-05-05 06:10:13,521 - INFO - Booster allocation start
+2026-05-05 06:10:13,530 - INFO - Booster allocation end
+2026-05-05 06:10:13,558 - INFO - Deallocation boosting start
+2026-05-05 06:10:13,558 - INFO - Deallocation boosting end
+2026-05-05 06:10:13,882 - INFO - Computing global metrics...
+2026-05-05 06:10:17,011 - INFO - Auditing fairness...
+2026-05-05 06:10:17,139 - INFO - --- Analyzing Feature Set: Uni-G (518 features, target=target_MI, split=target_aware_grouped) ---
+2026-05-05 06:10:17,379 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-05 06:10:17,745 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-05 06:10:17,929 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-05 06:10:17,945 - INFO - Training on 518 features.
+2026-05-05 06:10:17,954 - INFO - EBM regularization: interactions=3, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-05 06:10:21,175 - INFO - Creating native dataset
+2026-05-05 06:12:03,779 - INFO - Creating native dataset
+2026-05-05 06:12:03,992 - INFO - Estimating with FAST
+2026-05-05 06:12:39,783 - INFO - Start boosting
+2026-05-05 06:12:39,783 - INFO - Booster allocation start
+2026-05-05 06:12:39,793 - INFO - Booster allocation end
+2026-05-05 06:12:39,821 - INFO - Deallocation boosting start
+2026-05-05 06:12:39,821 - INFO - Deallocation boosting end
+2026-05-05 06:12:40,186 - INFO - Computing global metrics...
+2026-05-05 06:12:43,336 - INFO - Auditing fairness...
+2026-05-05 06:12:43,468 - INFO - --- Analyzing Feature Set: ECG-Deli (289 features, target=target_MI, split=target_aware_grouped) ---
+2026-05-05 06:12:43,624 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-05 06:12:43,856 - INFO - Device harmonization fallback: 3 low-volume devices (<100 healthy-reference records) use global stats.
+2026-05-05 06:12:43,984 - INFO - Initializing EBM (n_jobs=4, random_state=42)...
+2026-05-05 06:12:44,006 - INFO - Training on 289 features.
+2026-05-05 06:12:44,011 - INFO - EBM regularization: interactions=5, max_bins=256, max_interaction_bins=16, min_samples_leaf=8.
+2026-05-05 06:12:46,352 - INFO - Creating native dataset
+2026-05-05 06:13:42,878 - INFO - Creating native dataset
+2026-05-05 06:13:43,018 - INFO - Estimating with FAST
+2026-05-05 06:13:55,621 - INFO - Start boosting
+2026-05-05 06:13:55,621 - INFO - Booster allocation start
+2026-05-05 06:13:55,628 - INFO - Booster allocation end
+2026-05-05 06:13:55,656 - INFO - Deallocation boosting start
+2026-05-05 06:13:55,657 - INFO - Deallocation boosting end
+2026-05-05 06:13:55,910 - INFO - Computing global metrics...
+2026-05-05 06:13:59,237 - INFO - Auditing fairness...
+2026-05-05 06:13:59,366 - INFO - Results saved to /home/nair/Downloads/ptbxl-mi/results/feature_fairness_comparison.csv
+2026-05-05 06:13:59,366 - INFO - Snapshot saved to /home/nair/Downloads/ptbxl-mi/results/feature_fairness_comparison_20260505_061359.csv
+2026-05-05 06:13:59,366 - INFO - 
+=== FAIRNESS ANALYSIS SUMMARY ===
