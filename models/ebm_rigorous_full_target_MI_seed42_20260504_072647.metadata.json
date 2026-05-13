@@ -1,0 +1,20 @@
+{
+  "Model_Artifact_Name": "ebm_rigorous_full_target_MI_seed42_20260504_072647.joblib",
+  "Run": "Rigorous_Full",
+  "Target": "target_MI",
+  "Artifact_Suffix": "seed42",
+  "Probability_Classes": "0|1",
+  "Code_Fingerprint": "0012acbed95f09b02932feffd1a1c9a8e4f8b7027d2cb2e621d0aba254ceda22",
+  "Data_Fingerprint": "67325183a32f883ac52d316332ceae74daa2c0b87f314f866193de3b618d31a7",
+  "Requested_Split_Strategy": "target_aware_grouped",
+  "Split_Strategy": "target_aware_grouped",
+  "Requested_Random_State": "42",
+  "Split_Search_Attempts": 1,
+  "Split_Selection_Status": "grouped_feasible",
+  "Train_Cohort_SHA256": "f5b3f43dd194c0f703e0fa484479d7abd21b79ecffc1f8e04981e0230d4f1ce4",
+  "Train_Cohort_N": 17176,
+  "Val_Cohort_SHA256": "ddc4e6b826d2a24fd8ff7dde3c4e8f9cb1a0e8a147c11815a3472890eabe1174",
+  "Val_Cohort_N": 2158,
+  "Test_Cohort_SHA256": "8923b721604f8d1c409b6086f4b222e4e9a7346ab249ac3232259310f1cb845e",
+  "Test_Cohort_N": 2178
+}

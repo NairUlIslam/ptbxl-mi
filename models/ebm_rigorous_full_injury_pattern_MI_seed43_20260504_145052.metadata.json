@@ -1,0 +1,20 @@
+{
+  "Model_Artifact_Name": "ebm_rigorous_full_injury_pattern_MI_seed43_20260504_145052.joblib",
+  "Run": "Rigorous_Full",
+  "Target": "injury_pattern_MI",
+  "Artifact_Suffix": "seed43",
+  "Probability_Classes": "0|1",
+  "Code_Fingerprint": "0012acbed95f09b02932feffd1a1c9a8e4f8b7027d2cb2e621d0aba254ceda22",
+  "Data_Fingerprint": "67325183a32f883ac52d316332ceae74daa2c0b87f314f866193de3b618d31a7",
+  "Requested_Split_Strategy": "target_aware_grouped",
+  "Split_Strategy": "target_aware_grouped",
+  "Requested_Random_State": "43",
+  "Split_Search_Attempts": 1,
+  "Split_Selection_Status": "grouped_feasible",
+  "Train_Cohort_SHA256": "540f1f08aca0fbbe844a144667eac648bdf5592a896bf13219ef7f6e7dd8c0e9",
+  "Train_Cohort_N": 17203,
+  "Val_Cohort_SHA256": "311a873ba0929a15169e7c3961810b879684ca12d4c7a900f6d01dcd23617013",
+  "Val_Cohort_N": 2159,
+  "Test_Cohort_SHA256": "b921196a10eab267266ddaa0ae8ad760334e6661a85b204c049af1f2c1e6dfbe",
+  "Test_Cohort_N": 2150
+}

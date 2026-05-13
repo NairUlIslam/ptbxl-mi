@@ -1,0 +1,20 @@
+{
+  "Model_Artifact_Name": "ebm_benchmark_paired_anterior_septal_MI_20260504_041200.joblib",
+  "Run": "Benchmark_Paired",
+  "Target": "anterior_septal_MI",
+  "Artifact_Suffix": "",
+  "Probability_Classes": "0|1",
+  "Code_Fingerprint": "0012acbed95f09b02932feffd1a1c9a8e4f8b7027d2cb2e621d0aba254ceda22",
+  "Data_Fingerprint": "67325183a32f883ac52d316332ceae74daa2c0b87f314f866193de3b618d31a7",
+  "Requested_Split_Strategy": "target_aware_grouped",
+  "Split_Strategy": "target_aware_grouped",
+  "Requested_Random_State": "42",
+  "Split_Search_Attempts": 1,
+  "Split_Selection_Status": "grouped_feasible",
+  "Train_Cohort_SHA256": "077ad89666129580c7d4109921e6d9eae85a54ce31b7a5c27fce6312d59b8ec1",
+  "Train_Cohort_N": 17222,
+  "Val_Cohort_SHA256": "75020851a2f5fbc7b6ef074107b25dacbbeb27106fa6e8fbc8be5280529eed2f",
+  "Val_Cohort_N": 2152,
+  "Test_Cohort_SHA256": "a64b7bb49d0cb253f1b583cd530230c3b5465ffc2969acd58ed45388c2c770c3",
+  "Test_Cohort_N": 2138
+}

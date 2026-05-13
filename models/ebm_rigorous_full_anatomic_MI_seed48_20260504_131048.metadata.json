@@ -1,0 +1,20 @@
+{
+  "Model_Artifact_Name": "ebm_rigorous_full_anatomic_MI_seed48_20260504_131048.joblib",
+  "Run": "Rigorous_Full",
+  "Target": "anatomic_MI",
+  "Artifact_Suffix": "seed48",
+  "Probability_Classes": "0|1",
+  "Code_Fingerprint": "0012acbed95f09b02932feffd1a1c9a8e4f8b7027d2cb2e621d0aba254ceda22",
+  "Data_Fingerprint": "67325183a32f883ac52d316332ceae74daa2c0b87f314f866193de3b618d31a7",
+  "Requested_Split_Strategy": "target_aware_grouped",
+  "Split_Strategy": "target_aware_grouped",
+  "Requested_Random_State": "48",
+  "Split_Search_Attempts": 1,
+  "Split_Selection_Status": "grouped_feasible",
+  "Train_Cohort_SHA256": "979a853df37ba51f01c15d4df8caa124197c96f342cb980727c5b1df36c2b86d",
+  "Train_Cohort_N": 17167,
+  "Val_Cohort_SHA256": "3d64b5277b8eb5f4d8178faceec2813882ba572049fe7f91019eb4e0d2e2ae71",
+  "Val_Cohort_N": 2153,
+  "Test_Cohort_SHA256": "2eb1ab50bf9cb3139a6b1ceadfcb5155c1be93384ee496fbcc1d3a58b86d884c",
+  "Test_Cohort_N": 2192
+}

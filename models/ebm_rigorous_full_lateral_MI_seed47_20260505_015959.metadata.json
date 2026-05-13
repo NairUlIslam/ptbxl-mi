@@ -1,0 +1,20 @@
+{
+  "Model_Artifact_Name": "ebm_rigorous_full_lateral_MI_seed47_20260505_015959.joblib",
+  "Run": "Rigorous_Full",
+  "Target": "lateral_MI",
+  "Artifact_Suffix": "seed47",
+  "Probability_Classes": "0|1",
+  "Code_Fingerprint": "0012acbed95f09b02932feffd1a1c9a8e4f8b7027d2cb2e621d0aba254ceda22",
+  "Data_Fingerprint": "67325183a32f883ac52d316332ceae74daa2c0b87f314f866193de3b618d31a7",
+  "Requested_Split_Strategy": "target_aware_grouped",
+  "Split_Strategy": "target_aware_grouped",
+  "Requested_Random_State": "47",
+  "Split_Search_Attempts": 1,
+  "Split_Selection_Status": "grouped_feasible",
+  "Train_Cohort_SHA256": "bbc2dc1c7515487d8c59954756f250e36e8c87a5d18c793d826308bd860411e6",
+  "Train_Cohort_N": 17186,
+  "Val_Cohort_SHA256": "ada52bba4a0e2930df5096cbe9739d65b6dca2de02d6562d263e75f00a677123",
+  "Val_Cohort_N": 2144,
+  "Test_Cohort_SHA256": "86527e9c6575e0ae2b26365060067d5eae1cd1a6752690338e11516068357f30",
+  "Test_Cohort_N": 2182
+}

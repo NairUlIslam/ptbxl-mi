@@ -1,0 +1,20 @@
+{
+  "Model_Artifact_Name": "ebm_rigorous_full_anterior_septal_MI_seed44_20260504_181348.joblib",
+  "Run": "Rigorous_Full",
+  "Target": "anterior_septal_MI",
+  "Artifact_Suffix": "seed44",
+  "Probability_Classes": "0|1",
+  "Code_Fingerprint": "0012acbed95f09b02932feffd1a1c9a8e4f8b7027d2cb2e621d0aba254ceda22",
+  "Data_Fingerprint": "67325183a32f883ac52d316332ceae74daa2c0b87f314f866193de3b618d31a7",
+  "Requested_Split_Strategy": "target_aware_grouped",
+  "Split_Strategy": "target_aware_grouped",
+  "Requested_Random_State": "44",
+  "Split_Search_Attempts": 1,
+  "Split_Selection_Status": "grouped_feasible",
+  "Train_Cohort_SHA256": "36cc02929097ebd328ab4b17cc5fdd533e035d52112d3f00f52d0e5213a92fed",
+  "Train_Cohort_N": 17195,
+  "Val_Cohort_SHA256": "f90e2443952cce5ec4a1377b7b899d74e4fb50841974847d2dc4458577216754",
+  "Val_Cohort_N": 2147,
+  "Test_Cohort_SHA256": "607f15d3060e9b1bc01e59bf043ce712e54c036ea721204fad87855732d9f681",
+  "Test_Cohort_N": 2170
+}

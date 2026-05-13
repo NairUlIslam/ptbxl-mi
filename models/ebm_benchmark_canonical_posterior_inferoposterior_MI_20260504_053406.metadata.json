@@ -1,0 +1,20 @@
+{
+  "Model_Artifact_Name": "ebm_benchmark_canonical_posterior_inferoposterior_MI_20260504_053406.joblib",
+  "Run": "Benchmark_Canonical",
+  "Target": "posterior_inferoposterior_MI",
+  "Artifact_Suffix": "",
+  "Probability_Classes": "0|1",
+  "Code_Fingerprint": "0012acbed95f09b02932feffd1a1c9a8e4f8b7027d2cb2e621d0aba254ceda22",
+  "Data_Fingerprint": "67325183a32f883ac52d316332ceae74daa2c0b87f314f866193de3b618d31a7",
+  "Requested_Split_Strategy": "canonical_ptbxl",
+  "Split_Strategy": "canonical_ptbxl",
+  "Requested_Random_State": "",
+  "Split_Search_Attempts": 0,
+  "Split_Selection_Status": "canonical_fixed",
+  "Train_Cohort_SHA256": "b74d17fa9ff3384c530ccef1636b4dda4a631a9fe09daaeda10657e05c19e0e3",
+  "Train_Cohort_N": 17184,
+  "Val_Cohort_SHA256": "40d273e8ed348eee04d752fd50040631ec37f8a0504135e4881be4fdd31c3ec8",
+  "Val_Cohort_N": 2156,
+  "Test_Cohort_SHA256": "817739e1327877acf56bbab2a2f0600c3f8b96f161e93936651d411b64397e19",
+  "Test_Cohort_N": 2172
+}
